@@ -1,7 +1,7 @@
 /* Dunc Window service worker: instant open, offline fort.
    Page + notes are network-first so new notes and updates always win;
    plates and clips are cache-first so the room loads fast. */
-var CACHE = "dunc-window-v9";
+var CACHE = "dunc-window-v10";
 self.addEventListener("install", function (e) { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(

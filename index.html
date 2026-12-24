@@ -72,13 +72,19 @@
   #app[data-mode="moon"]  #tint { opacity: 1; background: linear-gradient(115deg, rgba(30,50,110,.10) 45%, rgba(70,110,200,.22) 100%); }
   #app[data-mode="snack"] #tint { opacity: 1; background: radial-gradient(75% 65% at 55% 55%, rgba(255,190,90,.20), rgba(120,50,10,.10) 100%); }
   #windowLight {
-    position: absolute; left: 83.5%; top: 0; width: 16.5%; height: 34%;
+    position: absolute; left: 79%; top: -2%; width: 21%; height: 40%;
     pointer-events: none; opacity: 0; transition: opacity .9s ease;
-    background: linear-gradient(180deg, rgba(205,232,255,.92), rgba(240,248,225,.78));
+    /* feathered daylight spill, never a hard-edged white matte over the glass */
+    background: radial-gradient(82% 72% at 80% 34%, rgba(218,238,255,.58), rgba(228,242,226,.24) 48%, rgba(228,242,226,0) 78%);
   }
-  #app[data-mode="work"]  #windowLight { opacity: .88; }
-  #app[data-mode="veg"]   #windowLight { opacity: .5; background: linear-gradient(180deg, rgba(240,150,90,.85), rgba(200,110,110,.7)); }
-  #app[data-mode="snack"] #windowLight { opacity: .38; background: linear-gradient(180deg, rgba(255,225,160,.9), rgba(255,240,200,.75)); }
+  #app[data-mode="work"]  #windowLight { opacity: .62; }
+  #app[data-mode="veg"]   #windowLight { opacity: .42; background: radial-gradient(82% 72% at 80% 34%, rgba(240,150,90,.55), rgba(200,110,110,.22) 52%, rgba(200,110,110,0) 80%); }
+  #app[data-mode="snack"] #windowLight { opacity: .34; background: radial-gradient(82% 72% at 80% 34%, rgba(255,225,160,.58), rgba(255,240,200,.22) 52%, rgba(255,240,200,0) 80%); }
+  /* real weather dims the daylight: snow/rain/cloud should grey the glass,
+     not sit under a bright white wash */
+  #app[data-weather="snow"] #windowLight { opacity: .24; }
+  #app[data-weather="rain"] #windowLight { opacity: .18; }
+  #app[data-weather="cloud"] #windowLight { opacity: .32; }
 
   /* glass + vignette: looking through a window */
   #glass {
@@ -431,7 +437,8 @@
   }
   #weatherFx[data-kind="cloud"] .wxPane { background: radial-gradient(90% 70% at 60% 20%, rgba(190,205,220,.36), rgba(120,140,165,.18) 75%); }
   #weatherFx[data-kind="clear"] .wxPane { background: radial-gradient(70% 55% at 68% 18%, rgba(255,233,168,.15), rgba(8,22,42,.10) 75%); }
-  #weatherFx[data-kind="rain"] .wxPane, #weatherFx[data-kind="snow"] .wxPane { background: rgba(8,22,42,.22); }
+  #weatherFx[data-kind="rain"] .wxPane { background: rgba(8,22,42,.16); }
+  #weatherFx[data-kind="snow"] .wxPane { background: rgba(28,48,78,.10); }
   .wxDrop, .wxFlake { opacity: .8; filter: blur(.4px); }
   .wxDrop, .wxFlake, .wxStar { position: absolute; top: -6%; pointer-events: none; }
   .wxDrop {
@@ -1191,6 +1198,7 @@
   }
   function paintWeather(kind, tempF, announce) {
     weatherFx.setAttribute("data-kind", kind);
+    app.setAttribute("data-weather", kind);
     var panes = [document.getElementById("wxPaneTop"), document.getElementById("wxPaneBottom")];
     panes.forEach(function (pane) { pane.innerHTML = ""; });
     var count = kind === "rain" ? 34 : kind === "snow" ? 28 : kind === "clear" ? 16 : 0;
