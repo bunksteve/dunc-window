@@ -596,6 +596,12 @@
   }
   #recordTracks { margin: 8px 0 12px; padding-left: 24px; font-size: 14.5px; line-height: 1.42; }
   #recordTracks li { margin: 3px 0; }
+  .trackBtn {
+    background: none; border: none; padding: 2px 4px; margin-left: -4px; cursor: pointer;
+    font: inherit; color: inherit; text-align: left; border-radius: 6px;
+  }
+  .trackBtn:active { background: rgba(232,100,30,.16); }
+  #recordTracks li.now .trackBtn { background: rgba(245,166,35,.28); font-weight: 800; }
   #recordTracks .disc { color: #b3541e; font-weight: 900; }
   #recordTracks .exp {
     display: inline-block; min-width: 15px; text-align: center; border: 1.5px solid #96765a;
@@ -622,7 +628,7 @@
   #recordStatus { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #96765a; min-height: 16px; }
   #recordCard .rcCredit { margin-top: 10px; font-size: 12px; font-weight: 700; color: #a5825f; }
   @media (max-width: 560px) {
-    #recordCard { top: 64px; max-height: calc(100dvh - 148px); padding: 14px 15px 12px; }
+    #recordCard { top: 118px; max-height: calc(100dvh - 216px); padding: 14px 15px 12px; }
     #recordTracks { font-size: 13.5px; }
     .rpTitle { display: none; }
   }
@@ -728,6 +734,7 @@
     <ol id="recordTracks"></ol>
     <div class="rcActions">
       <button class="rcBtn" id="recordPlayBtn" type="button">▶ Play in the fort</button>
+      <button class="rcBtn" id="recordNextBtn" type="button">⏭ Next track</button>
       <a class="rcBtn" id="recordSpotifyLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer">Open in Spotify</a>
       <button class="rcBtn" id="recordFlipBtn" type="button">Mommy’s mix ♪</button>
     </div>
@@ -1523,6 +1530,7 @@
   var recordNote = document.getElementById("recordNote");
   var recordTracks = document.getElementById("recordTracks");
   var recordPlayBtn = document.getElementById("recordPlayBtn");
+  var recordNextBtn = document.getElementById("recordNextBtn");
   var recordFlipBtn = document.getElementById("recordFlipBtn");
   var recordSpotifyLink = document.getElementById("recordSpotifyLink");
   var spotifyEmbedWrap = document.getElementById("spotifyEmbedWrap");
@@ -1543,16 +1551,17 @@
       url: "https://open.spotify.com/playlist/4a6QnOVdjSLK4ga4h0cpKF", runtime: "20:02",
       note: "Christmas Eve boogie: Weird Al opens the door, the Flaming Lips bring the jelly, and Kyary closes with PONPONPON sparkle.",
       tracks: [
-        { artist: "\"Weird Al\" Yankovic", title: "Dare to Be Stupid" },
-        { artist: "Andreas Dorau", title: "Fred vom Jupiter", discovery: true },
-        { artist: "The Flaming Lips", title: "She Don't Use Jelly" },
-        { artist: "Heavenly", title: "Atta Girl", discovery: true },
-        { artist: "Atom And His Package", title: "Punk Rock Academy" },
-        { artist: "Kyary Pamyu Pamyu", title: "PONPONPON", discovery: true }
+        { artist: "\"Weird Al\" Yankovic", title: "Dare to Be Stupid", uri: "spotify:track:2QuYig9VyECgbJIHHxYirK" },
+        { artist: "Andreas Dorau", title: "Fred vom Jupiter", discovery: true, uri: "spotify:track:7HyAIKz7frBvOVtjIUZlzA" },
+        { artist: "The Flaming Lips", title: "She Don't Use Jelly", uri: "spotify:track:1dJuteDIOkGfDSN7zPkzNv" },
+        { artist: "Heavenly", title: "Atta Girl", discovery: true, uri: "spotify:track:5GynN0FKm3KfhPjQyJlUxp" },
+        { artist: "Atom And His Package", title: "Punk Rock Academy", uri: "spotify:track:7mtcpzUsyu5NPxfppLpfDX" },
+        { artist: "Kyary Pamyu Pamyu", title: "PONPONPON", discovery: true, uri: "spotify:track:1c6C2wg7PRbPBRRUaEvheC" }
       ] }
   ], mommy: [] } };
   var steveRecord = null, mommyRecord = null, showingSide = "steve";
   var spotifyController = null, spotifyLoading = false, spotifyLoadedUri = "";
+  var currentTrackIndex = 0, advancingTrack = false;
   function localDateKey(d) {
     var m = d.getMonth() + 1, day = d.getDate();
     return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
@@ -1580,6 +1589,25 @@
     var m = record && record.url ? record.url.match(/playlist\/([A-Za-z0-9]+)/) : null;
     return m ? "spotify:playlist:" + m[1] : "";
   }
+  /* Play track-by-track, not the playlist embed: morning playlists are
+     private, and Spotify's playlist embed answers "Page not found" for
+     private playlists. Catalog tracks embed fine and keep the playlist
+     itself private. */
+  function shownTrack(record) {
+    var tracks = (record && record.tracks) || [];
+    if (currentTrackIndex >= tracks.length) currentTrackIndex = Math.max(0, tracks.length - 1);
+    return tracks[currentTrackIndex] || null;
+  }
+  function shownTrackUri(record) {
+    var t = shownTrack(record);
+    return (t && t.uri) || playlistUri(record);
+  }
+  function trackStatus(record) {
+    var t = shownTrack(record);
+    if (!t) return "Playing in the fort ♪";
+    return "Track " + (currentTrackIndex + 1) + " of " + record.tracks.length +
+      " — " + t.artist + " “" + t.title + "” ♪";
+  }
   function renderRecord() {
     var record = shownRecord();
     if (!record) return;
@@ -1590,19 +1618,29 @@
       (showingSide === "mommy" ? " · picked by Professor Beemz" : " · picked by Duncan");
     recordNote.textContent = record.note || "";
     recordTracks.innerHTML = "";
-    (record.tracks || []).forEach(function (t) {
+    (record.tracks || []).forEach(function (t, i) {
       var li = document.createElement("li");
-      li.textContent = t.artist + " — “" + t.title + "”";
+      if (i === currentTrackIndex && spotifyLoadedUri && spotifyLoadedUri === t.uri) li.className = "now";
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "trackBtn";
+      btn.textContent = t.artist + " — “" + t.title + "”";
+      btn.setAttribute("aria-label", "Play " + t.title + " by " + t.artist + " in the fort");
+      btn.addEventListener("click", function () {
+        currentTrackIndex = i;
+        loadSpotify(record);
+        renderRecord();
+      });
+      li.appendChild(btn);
       if (t.discovery) {
         var disc = document.createElement("span");
         disc.className = "disc"; disc.textContent = " ✦"; disc.title = "New discovery";
-        li.appendChild(disc);
+        btn.appendChild(disc);
       }
       if (t.explicit) {
         var exp = document.createElement("span");
         exp.className = "exp"; exp.textContent = "E"; exp.title = "Explicit";
-        li.appendChild(document.createTextNode(" "));
-        li.appendChild(exp);
+        btn.appendChild(document.createTextNode(" "));
+        btn.appendChild(exp);
       }
       recordTracks.appendChild(li);
     });
@@ -1612,7 +1650,8 @@
     recordFlipBtn.disabled = !mommyRecord;
     recordFlipBtn.textContent = !mommyRecord ? "Mommy’s mix — on its way"
       : showingSide === "mommy" ? "Steve’s mix ♪" : "Mommy’s mix ♪";
-    if (spotifyLoadedUri && spotifyLoadedUri !== playlistUri(record)) {
+    recordNextBtn.disabled = !(record.tracks && currentTrackIndex < record.tracks.length - 1);
+    if (spotifyLoadedUri && spotifyLoadedUri !== shownTrackUri(record)) {
       if (spotifyController) { try { spotifyController.pause(); } catch (e) {} }
       recordPlayer.classList.remove("playing");
       recordPlayBtn.textContent = "▶ Play in the fort";
@@ -1636,6 +1675,7 @@
   recordFlipBtn.addEventListener("click", function () {
     if (!mommyRecord) return;
     showingSide = showingSide === "mommy" ? "steve" : "mommy";
+    currentTrackIndex = 0;
     renderRecord();
     burst(["♪", "♫", "✦"], ["#ffe9a8", "#ffb03a", "#ffffff"], 8, 0.84, 0.66);
     if (!muted) SOUNDS.snack();
@@ -1657,25 +1697,26 @@
   function fallbackEmbed(record) {
     spotifyLoading = false;
     spotifyEmbedWrap.innerHTML = "";
-    var id = playlistUri(record).split(":")[2];
+    var parts = shownTrackUri(record).split(":");
     var frame = document.createElement("iframe");
-    frame.src = "https://open.spotify.com/embed/playlist/" + id + "?utm_source=generator&theme=0";
+    frame.src = "https://open.spotify.com/embed/" + parts[1] + "/" + parts[2] + "?utm_source=generator&theme=0";
     frame.height = "152";
     frame.title = "Spotify player — " + record.title;
     frame.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture");
     frame.setAttribute("loading", "lazy");
     spotifyEmbedWrap.appendChild(frame);
-    spotifyLoadedUri = playlistUri(record);
+    spotifyLoadedUri = shownTrackUri(record);
     recordStatus.textContent = "Spotify player loaded — tap its play button. Full tracks need Premium signed in here; otherwise previews.";
   }
   function loadSpotify(record) {
-    var uri = playlistUri(record);
+    var uri = shownTrackUri(record);
     if (!uri) { recordStatus.textContent = "No Spotify link on this record, fren."; return; }
     if (spotifyController) {
       if (spotifyLoadedUri !== uri) {
         spotifyController.loadEntity(uri);
         spotifyLoadedUri = uri;
-        recordStatus.textContent = "Dropping the needle…";
+        recordStatus.textContent = "Dropping the needle… " + trackStatus(record);
+        renderRecord();
         setTimeout(function () { try { spotifyController.play(); } catch (e) {} }, 450);
       } else {
         try { spotifyController.togglePlay(); } catch (e) {}
@@ -1708,10 +1749,17 @@
         });
         controller.addListener("playback_update", function (e) {
           var paused = !e.data || e.data.isPaused;
-          setPlayingUI(!paused, paused ? "Paused. Vinyl’s holding its breath." : "Playing in the fort ♪");
+          var rec = shownRecord();
+          if (e.data && e.data.duration > 0 && e.data.position >= e.data.duration - 800 && !advancingTrack) {
+            advancingTrack = true;
+            setTimeout(function () { advancingTrack = false; nextTrack(true); }, 350);
+            return;
+          }
+          setPlayingUI(!paused, paused ? "Paused. Vinyl’s holding its breath." : trackStatus(rec));
         });
         controller.addListener("playback_started", function () {
-          setPlayingUI(true, "Playing in the fort ♪");
+          setPlayingUI(true, trackStatus(shownRecord()));
+          renderRecord();
         });
       });
     };
@@ -1721,10 +1769,23 @@
     script.onerror = function () { clearTimeout(fallbackTimer); fallbackEmbed(record); };
     document.body.appendChild(script);
   }
+  function nextTrack(auto) {
+    var record = shownRecord();
+    if (!record || !record.tracks) return;
+    if (currentTrackIndex < record.tracks.length - 1) {
+      currentTrackIndex++;
+      loadSpotify(record);
+      renderRecord();
+    } else if (auto) {
+      setPlayingUI(false, "Record finished — flip her over, fren. ♪");
+      recordNextBtn.disabled = true;
+    }
+  }
   recordPlayBtn.addEventListener("click", function () {
     var record = shownRecord();
     if (record) loadSpotify(record);
   });
+  recordNextBtn.addEventListener("click", function () { nextTrack(false); });
   function fetchPlaylist() {
     if (!window.fetch) return;
     fetch("playlist.json", { cache: "no-store" }).then(function (r) {

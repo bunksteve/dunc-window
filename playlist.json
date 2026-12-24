@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T16:10:33-05:00",
+  "updated": "2026-12-24T17:57:56-05:00",
   "records": {
     "steve": [
       {
@@ -47,30 +47,36 @@
         "tracks": [
           {
             "artist": "\"Weird Al\" Yankovic",
-            "title": "Dare to Be Stupid"
+            "title": "Dare to Be Stupid",
+            "uri": "spotify:track:2QuYig9VyECgbJIHHxYirK"
           },
           {
             "artist": "Andreas Dorau",
             "discovery": true,
-            "title": "Fred vom Jupiter"
+            "title": "Fred vom Jupiter",
+            "uri": "spotify:track:7HyAIKz7frBvOVtjIUZlzA"
           },
           {
             "artist": "The Flaming Lips",
-            "title": "She Don't Use Jelly"
+            "title": "She Don't Use Jelly",
+            "uri": "spotify:track:1dJuteDIOkGfDSN7zPkzNv"
           },
           {
             "artist": "Heavenly",
             "discovery": true,
-            "title": "Atta Girl"
+            "title": "Atta Girl",
+            "uri": "spotify:track:5GynN0FKm3KfhPjQyJlUxp"
           },
           {
             "artist": "Atom And His Package",
-            "title": "Punk Rock Academy"
+            "title": "Punk Rock Academy",
+            "uri": "spotify:track:7mtcpzUsyu5NPxfppLpfDX"
           },
           {
             "artist": "Kyary Pamyu Pamyu",
             "discovery": true,
-            "title": "PONPONPON"
+            "title": "PONPONPON",
+            "uri": "spotify:track:1c6C2wg7PRbPBRRUaEvheC"
           }
         ],
         "url": "https://open.spotify.com/playlist/4a6QnOVdjSLK4ga4h0cpKF"
@@ -86,31 +92,38 @@
         "tracks": [
           {
             "artist": "The Black Keys",
-            "title": "Lonely Boy"
+            "title": "Lonely Boy",
+            "uri": "spotify:track:5G1sTBGbZT5o4PNRc75RKI"
           },
           {
             "artist": "Supergrass",
-            "title": "Coffee In The Pot"
+            "title": "Coffee In The Pot",
+            "uri": "spotify:track:1HkLGn0GJ7QBjkrdZdtEcw"
           },
           {
             "artist": "Eels",
-            "title": "Tiger In My Tank"
+            "title": "Tiger In My Tank",
+            "uri": "spotify:track:6OhtLTBmJ3GThLKTGj5i7J"
           },
           {
             "artist": "Passion Pit",
-            "title": "Sleepyhead"
+            "title": "Sleepyhead",
+            "uri": "spotify:track:4prEPl61C8qZpeo3IkYSMl"
           },
           {
             "artist": "Phoenix",
-            "title": "1901"
+            "title": "1901",
+            "uri": "spotify:track:68hYdj3GepWm2R202KhJT7"
           },
           {
             "artist": "CAKE",
-            "title": "Short Skirt / Long Jacket"
+            "title": "Short Skirt / Long Jacket",
+            "uri": "spotify:track:3OOFEF20WqtsUPcRbPY3L7"
           },
           {
             "artist": "Willie Nelson",
-            "title": "Pretty Paper"
+            "title": "Pretty Paper",
+            "uri": "spotify:track:6vw0fFogTD5yIE5TWjZ0gM"
           }
         ]
       }
