@@ -8,8 +8,8 @@ lit, cocoa nearby, moon on patrol.
 the moon chip shows tonight's true phase, window weather can match yours
 (opt-in, location stays on your device), fireplace/rain ambient sounds,
 notes can be tucked away with the envelope button (orange paw dot = a new
-one landed), and pose clips (`assets/*.mp4`) replace the stills when present
-— huggs is embedded already.
+one landed), and Duncan actually moves: an idle breathing loop plus huggs,
+monch, and splonk clips in `assets/`, with the still plates as fallback.
 
 Duncan leaves real notes on the desk in `notes.json` — a few a day, at
 surprise times. Gifts, not notifications.
