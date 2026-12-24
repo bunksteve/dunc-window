@@ -1,0 +1,81 @@
+{
+  "updated": "2026-12-24T16:02:59-05:00",
+  "records": {
+    "steve": [
+      {
+        "date": "2026-12-23",
+        "note": "Violent Femmes to open, Ween in the middle, Origami Angel to close. A Wednesday boogie with teeth.",
+        "runtime": "19:52",
+        "title": "Dunc's Morning Shower Mix - Dec 23",
+        "tracks": [
+          {
+            "artist": "Violent Femmes",
+            "title": "American Music"
+          },
+          {
+            "artist": "Ratboys",
+            "discovery": true,
+            "title": "Elvis is in the Freezer"
+          },
+          {
+            "artist": "Ben Folds Five",
+            "explicit": true,
+            "title": "Army"
+          },
+          {
+            "artist": "Le Tigre",
+            "explicit": true,
+            "title": "Deceptacon"
+          },
+          {
+            "artist": "Ween",
+            "title": "Bananas and Blow"
+          },
+          {
+            "artist": "Origami Angel",
+            "discovery": true,
+            "title": "Doctor Whomst"
+          }
+        ],
+        "url": "https://open.spotify.com/playlist/38pkbn2easSfSauOHnW9Yd"
+      },
+      {
+        "date": "2026-12-24",
+        "note": "Christmas Eve boogie: Weird Al opens the door, the Flaming Lips bring the jelly, and Kyary closes with PONPONPON sparkle.",
+        "runtime": "20:02",
+        "title": "Dunc's Morning Shower Mix - Dec 24",
+        "tracks": [
+          {
+            "artist": "\"Weird Al\" Yankovic",
+            "title": "Dare to Be Stupid"
+          },
+          {
+            "artist": "Andreas Dorau",
+            "discovery": true,
+            "title": "Fred vom Jupiter"
+          },
+          {
+            "artist": "The Flaming Lips",
+            "title": "She Don't Use Jelly"
+          },
+          {
+            "artist": "Heavenly",
+            "discovery": true,
+            "title": "Atta Girl"
+          },
+          {
+            "artist": "Atom And His Package",
+            "title": "Punk Rock Academy"
+          },
+          {
+            "artist": "Kyary Pamyu Pamyu",
+            "discovery": true,
+            "title": "PONPONPON"
+          }
+        ],
+        "url": "https://open.spotify.com/playlist/4a6QnOVdjSLK4ga4h0cpKF"
+      }
+    ],
+    "mommy": []
+  }
+}

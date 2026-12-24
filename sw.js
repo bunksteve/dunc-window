@@ -1,7 +1,7 @@
 /* Dunc Window service worker: instant open, offline fort.
    Page + notes are network-first so new notes and updates always win;
    plates and clips are cache-first so the room loads fast. */
-var CACHE = "dunc-window-v11";
+var CACHE = "dunc-window-v12";
 self.addEventListener("install", function (e) { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(
@@ -16,7 +16,7 @@ self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   var url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
-  var isNotes = /notes\.json$/.test(url.pathname);
+  var isNotes = /(notes|playlist)\.json$/.test(url.pathname);
   var isPage = e.request.mode === "navigate" || /\/(index\.html)?$/.test(url.pathname);
   if (isPage) {
     e.respondWith(

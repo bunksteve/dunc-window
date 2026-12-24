@@ -169,7 +169,7 @@
   .tapZone { position: absolute; z-index: 9; background: transparent; border: none; padding: 0; border-radius: 50%; }
   #noseZone   { left: 37%; top: 32%; width: 22%; height: 21%; }
   #tummyZone  { left: 37%; top: 53%; width: 22%; height: 17%; }
-  #snackZone  { left: 81%; top: 53%; width: 15%; height: 20%; }
+  #snackZone  { left: 82%; top: 51%; width: 15%; height: 12.5%; }
   #windowZone { left: 81%; top: 1%;  width: 15%; height: 33%; border-radius: 12px; }
 
   /* ---------- pose action motion (transform only) ---------- */
@@ -469,6 +469,163 @@
   @keyframes wxFall { from { transform: translate(0,-16px); } to { transform: translate(-14px, 40vmin); } }
   @keyframes wxSnow { from { transform: translate(0,-10px); } 50% { transform: translate(9px, 19vmin); } to { transform: translate(-6px, 40vmin); } }
   @keyframes wxTwinkle { from { opacity: .15; } to { opacity: .95; } }
+  /* ---------- record player: Beemz's idea, fort moosyk ---------- */
+  #recordPlayer {
+    position: absolute; z-index: 8; left: 74%; top: 65%; width: 23%; height: 20%;
+    background: transparent; border: none; padding: 0; cursor: pointer;
+    filter: drop-shadow(0 10px 14px rgba(0,0,0,.45));
+    transition: transform .18s ease;
+  }
+  #recordPlayer:hover { transform: rotate(-.5deg) scale(1.015); }
+  #recordPlayer:active { transform: scale(.975); }
+  .rpPlinth {
+    position: absolute; inset: 7% 1% 3% 2%; display: block;
+    background:
+      linear-gradient(180deg, rgba(255,224,170,.28), rgba(255,224,170,0) 34%),
+      repeating-linear-gradient(93deg, rgba(70,38,16,.16) 0 2px, rgba(255,214,150,.05) 2px 7px),
+      linear-gradient(160deg, #a06a38, #7c4f24 58%, #5d3a1a);
+    border: 2px solid rgba(52,30,12,.85);
+    border-radius: 14px 18px 12px 12px;
+    clip-path: polygon(3% 7%, 97% 0, 100% 90%, 0 100%);
+    box-shadow: inset 0 2px 0 rgba(255,235,190,.35), inset 0 -12px 18px rgba(35,18,6,.45);
+  }
+  .rpPlinth::after {
+    content: ""; position: absolute; left: 4%; right: 4%; bottom: 5%; height: 12%;
+    border-radius: 999px; background: rgba(43,24,10,.38);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,.65);
+  }
+  .rpVinylWrap {
+    position: absolute; left: 5%; top: 5%; width: 66%; aspect-ratio: 1;
+    transform: scaleY(.84); transform-origin: center;
+  }
+  .rpVinyl {
+    position: absolute; inset: 0; border-radius: 50%;
+    background:
+      conic-gradient(from 24deg, rgba(255,255,255,.20), rgba(255,255,255,0) 18%, rgba(255,255,255,.10) 34%, rgba(255,255,255,0) 52%, rgba(255,255,255,.16) 72%, rgba(255,255,255,0) 88%),
+      repeating-radial-gradient(circle, #17181c 0 2px, #26282e 2px 3px, #101116 3px 5px);
+    border: 2px solid rgba(0,0,0,.75);
+    box-shadow: 0 5px 12px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.05);
+    animation: rpSpin 3.6s linear infinite; animation-play-state: paused;
+  }
+  #recordPlayer.open .rpVinyl { animation-duration: 7s; animation-play-state: running; }
+  #recordPlayer.playing .rpVinyl { animation-duration: 2.4s; animation-play-state: running; }
+  @keyframes rpSpin { to { transform: rotate(360deg); } }
+  .rpLabel {
+    position: absolute; left: 31%; top: 31%; width: 38%; height: 38%; border-radius: 50%;
+    background:
+      linear-gradient(180deg, transparent 42%, #f5a623 42% 58%, transparent 58%),
+      radial-gradient(circle, #ff9a3c, #e8641e 72%);
+    border: 2px solid rgba(255,243,214,.8);
+    box-shadow: inset 0 0 0 3px rgba(122,52,10,.25);
+  }
+  .rpLabel::after {
+    content: ""; position: absolute; left: 44%; top: 44%; width: 12%; height: 12%;
+    border-radius: 50%; background: #fff3d6; box-shadow: 0 0 0 2px rgba(90,45,12,.45);
+  }
+  .rpArm {
+    position: absolute; right: 7%; top: 15%; width: 43%; height: 5px; border-radius: 999px;
+    background: linear-gradient(180deg, #f4e7cf, #9b8a72);
+    box-shadow: 0 3px 5px rgba(0,0,0,.45);
+    transform-origin: 94% 50%; transform: rotate(7deg);
+    transition: transform .8s cubic-bezier(.34,1.3,.64,1);
+  }
+  #recordPlayer.open .rpArm { transform: rotate(22deg); }
+  #recordPlayer.playing .rpArm { transform: rotate(29deg); }
+  .rpArm::before {
+    content: ""; position: absolute; right: -7px; top: -8px; width: 20px; height: 20px;
+    border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe9a8, #8a5a34 68%);
+    border: 2px solid rgba(52,30,12,.8); box-shadow: 0 3px 6px rgba(0,0,0,.45);
+  }
+  .rpArm::after {
+    content: ""; position: absolute; left: -4px; top: -3px; width: 16px; height: 10px;
+    border-radius: 3px; background: #2c4a52; transform: rotate(-18deg);
+    box-shadow: 0 2px 4px rgba(0,0,0,.5);
+  }
+  .rpKnob {
+    position: absolute; right: 8%; bottom: 15%; width: 24px; height: 24px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffe9a8, #96683c 65%, #54371a);
+    border: 2px solid rgba(52,30,12,.85); box-shadow: 0 3px 6px rgba(0,0,0,.45);
+  }
+  .rpLight {
+    position: absolute; right: 24%; bottom: 19%; width: 9px; height: 9px; border-radius: 50%;
+    background: #7a4a22; box-shadow: inset 0 1px 2px rgba(0,0,0,.7);
+  }
+  #recordPlayer.open .rpLight, #recordPlayer.playing .rpLight {
+    background: #ffb03a; box-shadow: 0 0 10px rgba(255,176,58,.95);
+  }
+  .rpTitle {
+    position: absolute; left: 8%; bottom: 15.5%; max-width: 58%;
+    color: #ffe9a8; font-size: clamp(10px, 1.55vmin, 15px); font-weight: 850;
+    letter-spacing: .02em; text-shadow: 0 1px 3px rgba(0,0,0,.75);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .rpCrate {
+    position: absolute; left: -2%; top: -24%; width: 37%; height: 64%; display: block;
+    transform: rotate(-3deg); pointer-events: none;
+  }
+  .rpSleeve {
+    position: absolute; bottom: 18%; width: 72%; aspect-ratio: 1; border-radius: 4px;
+    border: 2px solid rgba(52,30,12,.65); box-shadow: 0 5px 10px rgba(0,0,0,.4);
+  }
+  .rpSleeve.s1 { left: 0; transform: rotate(-9deg); background: linear-gradient(150deg, #2c4a52, #16262c); }
+  .rpSleeve.s2 { left: 15%; transform: rotate(-2deg); background: linear-gradient(150deg, #f5a623, #c7511d); }
+  .rpSleeve.s3 { left: 29%; transform: rotate(6deg); background: linear-gradient(150deg, #fdf6e3, #e8cf9e); }
+  .rpCrate::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
+    background: repeating-linear-gradient(90deg, #7c4f24 0 9px, #5d3a1a 9px 12px);
+    border: 2px solid rgba(52,30,12,.8); border-radius: 4px 4px 8px 8px;
+    box-shadow: inset 0 3px 0 rgba(255,224,170,.25);
+  }
+  #recordCard {
+    position: absolute; z-index: 16; right: max(12px, env(safe-area-inset-right)); top: 78px;
+    width: min(370px, calc(100vw - 24px)); max-height: calc(100dvh - 168px); overflow: auto;
+    background: linear-gradient(178deg, #fdf6e3, #f3e2bd); color: #4a3428;
+    border: 2px solid rgba(122,84,50,.45); border-radius: 8px 18px 10px 14px;
+    box-shadow: 0 18px 42px rgba(0,0,0,.55);
+    padding: 16px 18px 14px;
+    opacity: 0; visibility: hidden; transform: translateY(14px) rotate(1.6deg) scale(.97);
+    pointer-events: none; transition: opacity .45s ease, transform .45s cubic-bezier(.34,1.4,.64,1), visibility 0s .45s;
+  }
+  #recordCard.show { opacity: 1; visibility: visible; transform: translateY(0) rotate(.6deg) scale(1); pointer-events: auto; transition-delay: 0s; }
+  #recordCard .rcEyebrow { font-size: 11px; font-weight: 900; letter-spacing: .14em; color: #b3541e; }
+  #recordCard h2 { margin: 4px 34px 3px 0; font-size: clamp(20px, 3.2vmin, 27px); line-height: 1.08; }
+  #recordCard .rcMeta { font-size: 13px; font-weight: 750; color: #96765a; }
+  #recordCard .rcNote {
+    margin: 10px 0 8px; font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+    font-size: 18px; line-height: 1.28;
+  }
+  #recordTracks { margin: 8px 0 12px; padding-left: 24px; font-size: 14.5px; line-height: 1.42; }
+  #recordTracks li { margin: 3px 0; }
+  #recordTracks .disc { color: #b3541e; font-weight: 900; }
+  #recordTracks .exp {
+    display: inline-block; min-width: 15px; text-align: center; border: 1.5px solid #96765a;
+    border-radius: 3px; font-size: 10px; font-weight: 900; line-height: 1.25; color: #7a5a3c;
+  }
+  .rcActions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .rcBtn {
+    min-height: 44px; padding: 9px 14px; border-radius: 999px; cursor: pointer;
+    border: 2px solid #7a4a22; background: #fff8e8; color: #6b4a30;
+    font-weight: 850; font-size: 14.5px; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .rcBtn:active { transform: scale(.95); }
+  .rcBtn:disabled { opacity: .55; cursor: default; }
+  #recordPlayBtn { background: linear-gradient(180deg, #ffb03a, #e8641e); color: #fff8e8; border-color: #8a3d12; }
+  #recordCloseBtn {
+    position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%;
+    border: 2px solid rgba(122,84,50,.5); background: rgba(255,255,255,.55);
+    color: #6b4a30; font-size: 20px; font-weight: 900; line-height: 1; cursor: pointer;
+  }
+  #spotifyEmbedWrap { margin-top: 12px; }
+  #spotifyEmbedWrap:empty { display: none; }
+  #spotifyEmbedWrap iframe { width: 100%; border: 0; border-radius: 12px; display: block; }
+  #recordStatus { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #96765a; min-height: 16px; }
+  #recordCard .rcCredit { margin-top: 10px; font-size: 12px; font-weight: 700; color: #a5825f; }
+  @media (max-width: 560px) {
+    #recordCard { top: 64px; max-height: calc(100dvh - 148px); padding: 14px 15px 12px; }
+    #recordTracks { font-size: 13.5px; }
+    .rpTitle { display: none; }
+  }
   #nightDim {
     position: absolute; inset: 0; z-index: 11; background: #060a18;
     opacity: 0; pointer-events: none; transition: opacity 2.5s ease;
@@ -531,6 +688,16 @@
       </div>
     </div>
     <div id="weatherFx" aria-hidden="true"><div class="wxPane" id="wxPaneTop"></div><div class="wxPane" id="wxPaneBottom"></div></div>
+    <button id="recordPlayer" type="button" aria-label="Record player — today's morning shower mix" aria-expanded="false" aria-controls="recordCard">
+      <span class="rpCrate" aria-hidden="true"><span class="rpSleeve s1"></span><span class="rpSleeve s2"></span><span class="rpSleeve s3"></span></span>
+      <span class="rpPlinth" aria-hidden="true">
+        <span class="rpVinylWrap"><span class="rpVinyl"><span class="rpLabel"></span></span></span>
+        <span class="rpArm"></span>
+        <span class="rpLight"></span>
+        <span class="rpKnob"></span>
+        <span class="rpTitle" id="rpTitle">morning moosyk</span>
+      </span>
+    </button>
     <button id="noseZone" class="tapZone" type="button" aria-label="Boop Duncan's nose"></button>
     <button id="tummyZone" class="tapZone" type="button" aria-label="Give Duncan huggs"></button>
     <button id="snackZone" class="tapZone" type="button" aria-label="Snack plate — give Duncan a monch"></button>
@@ -551,6 +718,23 @@
       <button class="noteBtn" id="nextBtn" type="button" aria-label="Dismiss to the next note">Next ›</button>
     </span>
   </div>
+
+  <section id="recordCard" aria-label="Record player — morning shower mix" aria-hidden="true">
+    <button id="recordCloseBtn" type="button" aria-label="Close record card">×</button>
+    <div class="rcEyebrow" id="recordEyebrow">♪ STEVE’S RECORD</div>
+    <h2 id="recordTitle">Morning moosyk</h2>
+    <div class="rcMeta" id="recordMeta"></div>
+    <p class="rcNote" id="recordNote"></p>
+    <ol id="recordTracks"></ol>
+    <div class="rcActions">
+      <button class="rcBtn" id="recordPlayBtn" type="button">▶ Play in the fort</button>
+      <a class="rcBtn" id="recordSpotifyLink" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer">Open in Spotify</a>
+      <button class="rcBtn" id="recordFlipBtn" type="button">Mommy’s mix ♪</button>
+    </div>
+    <div id="spotifyEmbedWrap"></div>
+    <div id="recordStatus" role="status" aria-live="polite"></div>
+    <div class="rcCredit">Record player idea by Professor Beemz. ✦ = new discovery.</div>
+  </section>
 
   <header id="topbar">
     <span id="v2chip" class="wood" title="Dunc Window v3 Living">v3</span>
@@ -1325,6 +1509,241 @@
   if (weatherCoords) fetchWeather(false);
   setInterval(function () { if (!document.hidden) fetchWeather(false); }, 30 * 60 * 1000);
 
+  /* ---------- record player: today's shower mix on the platter ----------
+     Data comes from playlist.json (public-safe: title, link, tracks only).
+     Spotify's player loads only after an explicit Play tap, so the fort
+     never phones Spotify just for being looked at. Full tracks play when
+     Premium is signed in in this browser; otherwise Spotify serves previews. */
+  var recordPlayer = document.getElementById("recordPlayer");
+  var recordCard = document.getElementById("recordCard");
+  var rpTitle = document.getElementById("rpTitle");
+  var recordEyebrow = document.getElementById("recordEyebrow");
+  var recordTitle = document.getElementById("recordTitle");
+  var recordMeta = document.getElementById("recordMeta");
+  var recordNote = document.getElementById("recordNote");
+  var recordTracks = document.getElementById("recordTracks");
+  var recordPlayBtn = document.getElementById("recordPlayBtn");
+  var recordFlipBtn = document.getElementById("recordFlipBtn");
+  var recordSpotifyLink = document.getElementById("recordSpotifyLink");
+  var spotifyEmbedWrap = document.getElementById("spotifyEmbedWrap");
+  var recordStatus = document.getElementById("recordStatus");
+  var recordData = { records: { steve: [
+    { date: "2026-12-23", title: "Dunc's Morning Shower Mix - Dec 23",
+      url: "https://open.spotify.com/playlist/38pkbn2easSfSauOHnW9Yd", runtime: "19:52",
+      note: "Violent Femmes to open, Ween in the middle, Origami Angel to close. A Wednesday boogie with teeth.",
+      tracks: [
+        { artist: "Violent Femmes", title: "American Music" },
+        { artist: "Ratboys", title: "Elvis is in the Freezer", discovery: true },
+        { artist: "Ben Folds Five", title: "Army", explicit: true },
+        { artist: "Le Tigre", title: "Deceptacon", explicit: true },
+        { artist: "Ween", title: "Bananas and Blow" },
+        { artist: "Origami Angel", title: "Doctor Whomst", discovery: true }
+      ] },
+    { date: "2026-12-24", title: "Dunc's Morning Shower Mix - Dec 24",
+      url: "https://open.spotify.com/playlist/4a6QnOVdjSLK4ga4h0cpKF", runtime: "20:02",
+      note: "Christmas Eve boogie: Weird Al opens the door, the Flaming Lips bring the jelly, and Kyary closes with PONPONPON sparkle.",
+      tracks: [
+        { artist: "\"Weird Al\" Yankovic", title: "Dare to Be Stupid" },
+        { artist: "Andreas Dorau", title: "Fred vom Jupiter", discovery: true },
+        { artist: "The Flaming Lips", title: "She Don't Use Jelly" },
+        { artist: "Heavenly", title: "Atta Girl", discovery: true },
+        { artist: "Atom And His Package", title: "Punk Rock Academy" },
+        { artist: "Kyary Pamyu Pamyu", title: "PONPONPON", discovery: true }
+      ] }
+  ], mommy: [] } };
+  var steveRecord = null, mommyRecord = null, showingSide = "steve";
+  var spotifyController = null, spotifyLoading = false, spotifyLoadedUri = "";
+  function localDateKey(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  }
+  function latestDue(list, today) {
+    var due = (list || []).filter(function (r) { return r && r.date && r.date <= today; })
+      .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    return due.length ? due[due.length - 1] : null;
+  }
+  function chooseRecords() {
+    var today = localDateKey(new Date());
+    var records = recordData.records || {};
+    if (Array.isArray(records)) records = { steve: records, mommy: [] };
+    steveRecord = latestDue(records.steve, today);
+    mommyRecord = latestDue(records.mommy, today);
+    if (showingSide === "mommy" && !mommyRecord) showingSide = "steve";
+  }
+  function shownRecord() { return showingSide === "mommy" && mommyRecord ? mommyRecord : steveRecord; }
+  function fmtRecordDate(key) {
+    var p = key.split("-");
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  }
+  function playlistUri(record) {
+    var m = record && record.url ? record.url.match(/playlist\/([A-Za-z0-9]+)/) : null;
+    return m ? "spotify:playlist:" + m[1] : "";
+  }
+  function renderRecord() {
+    var record = shownRecord();
+    if (!record) return;
+    recordEyebrow.textContent = showingSide === "mommy" ? "♪ MOMMY’S RECORD" : "♪ STEVE’S RECORD";
+    recordTitle.textContent = record.title;
+    recordMeta.textContent = fmtRecordDate(record.date) + " · " + (record.runtime || "") +
+      " · " + (record.tracks ? record.tracks.length : 0) + " tracks" +
+      (showingSide === "mommy" ? " · picked by Professor Beemz" : " · picked by Duncan");
+    recordNote.textContent = record.note || "";
+    recordTracks.innerHTML = "";
+    (record.tracks || []).forEach(function (t) {
+      var li = document.createElement("li");
+      li.textContent = t.artist + " — “" + t.title + "”";
+      if (t.discovery) {
+        var disc = document.createElement("span");
+        disc.className = "disc"; disc.textContent = " ✦"; disc.title = "New discovery";
+        li.appendChild(disc);
+      }
+      if (t.explicit) {
+        var exp = document.createElement("span");
+        exp.className = "exp"; exp.textContent = "E"; exp.title = "Explicit";
+        li.appendChild(document.createTextNode(" "));
+        li.appendChild(exp);
+      }
+      recordTracks.appendChild(li);
+    });
+    recordSpotifyLink.href = record.url;
+    rpTitle.textContent = (showingSide === "mommy" ? "Mommy" : "Steve") + " · " + fmtRecordDate(record.date);
+    recordPlayer.setAttribute("aria-label", "Record player — " + record.title);
+    recordFlipBtn.disabled = !mommyRecord;
+    recordFlipBtn.textContent = !mommyRecord ? "Mommy’s mix — on its way"
+      : showingSide === "mommy" ? "Steve’s mix ♪" : "Mommy’s mix ♪";
+    if (spotifyLoadedUri && spotifyLoadedUri !== playlistUri(record)) {
+      if (spotifyController) { try { spotifyController.pause(); } catch (e) {} }
+      recordPlayer.classList.remove("playing");
+      recordPlayBtn.textContent = "▶ Play in the fort";
+      recordStatus.textContent = "Record changed — press Play and I’ll drop the needle.";
+    }
+  }
+  function setRecordOpen(open) {
+    recordCard.classList.toggle("show", open);
+    recordCard.setAttribute("aria-hidden", open ? "false" : "true");
+    recordPlayer.classList.toggle("open", open);
+    recordPlayer.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      burst(["♪", "♫", "✦"], ["#ffe9a8", "#ffb03a", "#ffffff"], 9, 0.84, 0.66);
+      if (!muted) SOUNDS.snack();
+    }
+  }
+  recordPlayer.addEventListener("click", function () {
+    setRecordOpen(!recordCard.classList.contains("show"));
+  });
+  document.getElementById("recordCloseBtn").addEventListener("click", function () { setRecordOpen(false); });
+  recordFlipBtn.addEventListener("click", function () {
+    if (!mommyRecord) return;
+    showingSide = showingSide === "mommy" ? "steve" : "mommy";
+    renderRecord();
+    burst(["♪", "♫", "✦"], ["#ffe9a8", "#ffb03a", "#ffffff"], 8, 0.84, 0.66);
+    if (!muted) SOUNDS.snack();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setRecordOpen(false);
+  });
+  function setPlayingUI(playing, msg) {
+    recordPlayer.classList.toggle("playing", playing);
+    recordPlayBtn.textContent = playing ? "❚❚ Pause" : "▶ Play in the fort";
+    if (msg) recordStatus.textContent = msg;
+    if (playing && typeof ambientMode !== "undefined" && ambientMode !== "off") {
+      stopAmbient(); ambientMode = "off";
+      ambientBtn.textContent = "♨";
+      ambientBtn.setAttribute("aria-pressed", "false");
+      ambientBtn.setAttribute("aria-label", "Ambient sound: off");
+    }
+  }
+  function fallbackEmbed(record) {
+    spotifyLoading = false;
+    spotifyEmbedWrap.innerHTML = "";
+    var id = playlistUri(record).split(":")[2];
+    var frame = document.createElement("iframe");
+    frame.src = "https://open.spotify.com/embed/playlist/" + id + "?utm_source=generator&theme=0";
+    frame.height = "152";
+    frame.title = "Spotify player — " + record.title;
+    frame.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture");
+    frame.setAttribute("loading", "lazy");
+    spotifyEmbedWrap.appendChild(frame);
+    spotifyLoadedUri = playlistUri(record);
+    recordStatus.textContent = "Spotify player loaded — tap its play button. Full tracks need Premium signed in here; otherwise previews.";
+  }
+  function loadSpotify(record) {
+    var uri = playlistUri(record);
+    if (!uri) { recordStatus.textContent = "No Spotify link on this record, fren."; return; }
+    if (spotifyController) {
+      if (spotifyLoadedUri !== uri) {
+        spotifyController.loadEntity(uri);
+        spotifyLoadedUri = uri;
+        recordStatus.textContent = "Dropping the needle…";
+        setTimeout(function () { try { spotifyController.play(); } catch (e) {} }, 450);
+      } else {
+        try { spotifyController.togglePlay(); } catch (e) {}
+      }
+      return;
+    }
+    if (!spotifyController && spotifyLoadedUri === uri && spotifyEmbedWrap.querySelector("iframe")) {
+      recordStatus.textContent = "Spotify player is loaded — tap its play button, fren.";
+      return;
+    }
+    if (spotifyLoading) return;
+    spotifyLoading = true;
+    recordStatus.textContent = "Warming up the turntable…";
+    spotifyEmbedWrap.innerHTML = "";
+    var target = document.createElement("div");
+    target.id = "spotifyEmbedTarget";
+    spotifyEmbedWrap.appendChild(target);
+    var fallbackTimer = setTimeout(function () {
+      if (!spotifyController) fallbackEmbed(record);
+    }, 7000);
+    window.onSpotifyIframeApiReady = function (IFrameAPI) {
+      IFrameAPI.createController(target, { uri: uri, width: "100%", height: 152 }, function (controller) {
+        clearTimeout(fallbackTimer);
+        spotifyController = controller;
+        spotifyLoadedUri = uri;
+        spotifyLoading = false;
+        controller.addListener("ready", function () {
+          recordStatus.textContent = "Turntable ready — if she doesn’t start, tap Spotify’s play button.";
+          try { controller.play(); } catch (e) {}
+        });
+        controller.addListener("playback_update", function (e) {
+          var paused = !e.data || e.data.isPaused;
+          setPlayingUI(!paused, paused ? "Paused. Vinyl’s holding its breath." : "Playing in the fort ♪");
+        });
+        controller.addListener("playback_started", function () {
+          setPlayingUI(true, "Playing in the fort ♪");
+        });
+      });
+    };
+    var script = document.createElement("script");
+    script.src = "https://open.spotify.com/embed/iframe-api/v1";
+    script.async = true;
+    script.onerror = function () { clearTimeout(fallbackTimer); fallbackEmbed(record); };
+    document.body.appendChild(script);
+  }
+  recordPlayBtn.addEventListener("click", function () {
+    var record = shownRecord();
+    if (record) loadSpotify(record);
+  });
+  function fetchPlaylist() {
+    if (!window.fetch) return;
+    fetch("playlist.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("playlist " + r.status);
+      return r.json();
+    }).then(function (data) {
+      if (data && data.records && (Array.isArray(data.records) ? data.records.length
+          : (data.records.steve || []).length || (data.records.mommy || []).length)) {
+        recordData = data;
+        chooseRecords();
+        renderRecord();
+      }
+    }).catch(function () { /* embedded fallback record stays on the platter */ });
+  }
+  chooseRecords();
+  renderRecord();
+  fetchPlaylist();
+  setInterval(fetchPlaylist, 30 * 60 * 1000);
+
   /* ---------- ambient fort sounds: fire / rain, generated ---------- */
   var ambientBtn = document.getElementById("ambientBtn");
   var ambientMode = "off", ambientSrc = null, ambientGain = null, crackleTimer = null;
@@ -1468,6 +1887,7 @@
       startIdleVideo();
       autoDaypart();
       paintMoon();
+      fetchPlaylist();
     }
   });
   if ("serviceWorker" in navigator && location.protocol === "https:") {
