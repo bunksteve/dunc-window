@@ -145,18 +145,6 @@
     100% { opacity: 0; transform: translate(26px, -38px); }
   }
 
-  /* eyelids for blinking (eyes ~46.6% & 52.2% x, 37.6% y on the idle plate) */
-  .lid {
-    position: absolute; top: 37.6%; width: 2.5%; height: 2.2%;
-    border-radius: 50%; pointer-events: none; opacity: 0;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(50% 50% at 50% 50%, #ef8f42 55%, rgba(239,143,66,0) 78%);
-    transition: opacity .07s linear;
-  }
-  #lidL { left: 46.6%; } #lidR { left: 52.2%; }
-  #app.blinking .lid, #app.act-boop .lid { opacity: 1; }
-  #app[data-mode="veg"] .lid { opacity: .96; }
-  #app.pose-on .lid { opacity: 0 !important; }
 
   #zzz {
     position: absolute; left: 56%; top: 24%; pointer-events: none;
@@ -471,7 +459,7 @@
   video.plate { object-fit: cover; }
   #vidIdle { z-index: 1; }
   #plateHuggs, #plateMonch, #plateSplonk { z-index: 2; }
-  #vidHuggs, #vidMonch, #vidSplonk { z-index: 3; }
+  #vidHuggs, #vidMonch, #vidSplonk, #vidBoop { z-index: 3; }
   @media (max-width: 560px) {
     .toolBtn { min-width: 42px; min-height: 42px; padding: 7px 8px; font-size: 14px; }
     #perfBtn { display: none; }
@@ -511,6 +499,7 @@
           <video class="plate" id="vidHuggs" src="assets/huggs.mp4" muted playsinline preload="none" aria-hidden="true"></video>
           <video class="plate" id="vidMonch" src="assets/monch.mp4" muted playsinline preload="none" aria-hidden="true"></video>
           <video class="plate" id="vidSplonk" src="assets/splonk.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+          <video class="plate" id="vidBoop" src="assets/boop.mp4" muted playsinline preload="none" aria-hidden="true"></video>
         </div>
         <div id="windowLight"></div>
         <div id="tint"></div>
@@ -518,7 +507,6 @@
         <div id="stripeGlow"></div>
         <div id="snackGlow"></div>
         <span class="steam s1"></span><span class="steam s2"></span><span class="steam s3"></span>
-        <span class="lid" id="lidL"></span><span class="lid" id="lidR"></span>
         <div id="zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></div>
         <div id="glass"></div>
       </div>
@@ -613,7 +601,8 @@
     idle: document.getElementById("vidIdle"),
     huggs: document.getElementById("vidHuggs"),
     monch: document.getElementById("vidMonch"),
-    splonk: document.getElementById("vidSplonk")
+    splonk: document.getElementById("vidSplonk"),
+    boop: document.getElementById("vidBoop")
   };
   var videoReady = {};
   function startIdleVideo() {
@@ -1024,8 +1013,8 @@
   };
   var actTimer = null, poseTimer = null;
   function showPose(name, ms) {
-    ["huggs", "monch", "splonk"].forEach(function (k) {
-      plates[k].classList.toggle("on", k === name);
+    ["huggs", "monch", "splonk", "boop"].forEach(function (k) {
+      if (plates[k]) plates[k].classList.toggle("on", k === name);
       var v = videos[k];
       if (v && k !== name) { v.classList.remove("on"); try { v.pause(); } catch (e) {} }
     });
@@ -1042,7 +1031,7 @@
     }
     if (name && hold) {
       poseTimer = setTimeout(function () {
-        plates[name].classList.remove("on");
+        if (plates[name]) plates[name].classList.remove("on");
         if (videos[name]) { videos[name].classList.remove("on"); try { videos[name].pause(); } catch (e) {} }
         app.classList.remove("pose-on");
         startIdleVideo();
@@ -1068,7 +1057,7 @@
   }
 
   function doBoop() {
-    showPose(null); act("boop", 800); bump("boop"); SOUNDS.boop();
+    showPose("boop", 1900); act("boop", 800); bump("boop"); SOUNDS.boop();
     burst(["♥", "✦"], ["#f2a7c3", "#ffc44d", "#ff9a4d"], 7, 0.48, 0.4);
     say(pick(LINES.boop));
   }
@@ -1387,22 +1376,6 @@
   syncFs();
   if (window.navigator.standalone) fsBtn.style.display = "none";
 
-  /* ---------- blinking ---------- */
-  (function blinkLoop() {
-    setTimeout(function () {
-      if (!document.hidden && mode !== "veg" && !app.classList.contains("pose-on")) {
-        app.classList.add("blinking");
-        setTimeout(function () { app.classList.remove("blinking"); }, 150);
-        if (Math.random() < 0.22) {
-          setTimeout(function () {
-            app.classList.add("blinking");
-            setTimeout(function () { app.classList.remove("blinking"); }, 150);
-          }, 320);
-        }
-      }
-      blinkLoop();
-    }, 2600 + Math.random() * 3400);
-  })();
 
   /* occasional stretch / head tilt */
   (function stretchLoop() {
@@ -1433,7 +1406,7 @@
     document.body.classList.toggle("hidden", document.hidden);
     if (document.hidden) {
       stopIdleVideo();
-      ["huggs", "monch", "splonk"].forEach(function (k) {
+      ["huggs", "monch", "splonk", "boop"].forEach(function (k) {
         if (videos[k]) { videos[k].classList.remove("on"); try { videos[k].pause(); } catch (e) {} }
       });
     } else {
