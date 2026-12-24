@@ -429,12 +429,22 @@
     opacity: 0; pointer-events: none; transition: opacity .35s ease, transform .35s ease;
   }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0) rotate(-.6deg); }
-  #weatherFx {
-    position: absolute; z-index: 3; left: 81.2%; top: 0; width: 18.8%; height: 37.5%;
-    overflow: hidden; pointer-events: none; border-radius: 0 0 0 6px;
+  #weatherFx { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  /* weather lives OUTSIDE: clipped to the two glass panes only,
+     never on the curtain, plant, books, or sill */
+  .wxPane {
+    position: absolute; overflow: hidden;
+    background: rgba(8,22,42,.16);
   }
-  #weatherFx[data-kind="cloud"] { background: radial-gradient(90% 70% at 60% 20%, rgba(190,205,220,.34), rgba(190,205,220,0) 70%); }
-  #weatherFx[data-kind="clear"] { background: radial-gradient(70% 55% at 68% 18%, rgba(255,233,168,.16), rgba(255,233,168,0) 70%); }
+  #wxPaneTop { left: 86.2%; top: 0; width: 13.8%; height: 13.4%; }
+  #wxPaneBottom {
+    left: 86.2%; top: 15.3%; width: 13.8%; height: 17.4%;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 100%, 18% 64%, 0 46%);
+  }
+  #weatherFx[data-kind="cloud"] .wxPane { background: radial-gradient(90% 70% at 60% 20%, rgba(190,205,220,.36), rgba(120,140,165,.18) 75%); }
+  #weatherFx[data-kind="clear"] .wxPane { background: radial-gradient(70% 55% at 68% 18%, rgba(255,233,168,.15), rgba(8,22,42,.10) 75%); }
+  #weatherFx[data-kind="rain"] .wxPane, #weatherFx[data-kind="snow"] .wxPane { background: rgba(8,22,42,.22); }
+  .wxDrop, .wxFlake { opacity: .8; filter: blur(.4px); }
   .wxDrop, .wxFlake, .wxStar { position: absolute; top: -6%; pointer-events: none; }
   .wxDrop {
     width: 2px; height: 15px; border-radius: 2px;
@@ -513,7 +523,7 @@
         <div id="glass"></div>
       </div>
     </div>
-    <div id="weatherFx" aria-hidden="true"></div>
+    <div id="weatherFx" aria-hidden="true"><div class="wxPane" id="wxPaneTop"></div><div class="wxPane" id="wxPaneBottom"></div></div>
     <button id="noseZone" class="tapZone" type="button" aria-label="Boop Duncan's nose"></button>
     <button id="tummyZone" class="tapZone" type="button" aria-label="Give Duncan huggs"></button>
     <button id="snackZone" class="tapZone" type="button" aria-label="Snack plate — give Duncan a monch"></button>
@@ -1192,10 +1202,12 @@
   }
   function paintWeather(kind, tempF, announce) {
     weatherFx.setAttribute("data-kind", kind);
-    weatherFx.innerHTML = "";
+    var panes = [document.getElementById("wxPaneTop"), document.getElementById("wxPaneBottom")];
+    panes.forEach(function (pane) { pane.innerHTML = ""; });
     var count = kind === "rain" ? 34 : kind === "snow" ? 28 : kind === "clear" ? 16 : 0;
     if (perf) count = Math.ceil(count / 2);
     for (var i = 0; i < count; i++) {
+      var pane = panes[i % 5 < 2 ? 0 : 1];
       var el = document.createElement("span");
       el.className = kind === "rain" ? "wxDrop" : kind === "snow" ? "wxFlake" : "wxStar";
       el.style.left = (Math.random() * 96) + "%";
@@ -1205,7 +1217,7 @@
         : kind === "snow" ? 3.4 + Math.random() * 3.4
         : 1.6 + Math.random() * 2.4) + "s";
       el.style.animationDelay = (-Math.random() * 4) + "s";
-      weatherFx.appendChild(el);
+      pane.appendChild(el);
     }
     weatherBtn.textContent = (tempF != null ? Math.round(tempF) + "°" : "☁");
     weatherBtn.setAttribute("aria-pressed", "true");
