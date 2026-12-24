@@ -979,7 +979,7 @@
   var pinBtn = document.getElementById("pinBtn");
   var heartBtn = document.getElementById("heartBtn");
   var heartCountEl = document.getElementById("heartCount");
-  var currentNote = null, pinned = false, hearts = 0, lastNoteText = "";
+  var currentNote = null, pendingNote = null, pinned = false, hearts = 0, lastNoteText = "";
   var notesHidden = false;
   try { notesHidden = localStorage.getItem("duncWindowNotesHidden") === "1"; } catch (e) {}
   var toast = document.getElementById("toast");
@@ -1033,21 +1033,53 @@
   }
   function seenNoteId() { try { return localStorage.getItem("duncWindowSeenNote") || ""; } catch (e) { return ""; } }
   function markSeen(id) { try { localStorage.setItem("duncWindowSeenNote", id || ""); } catch (e) {} }
-  function fetchNotes(firstLoad) {
+  /* Mommy's rule (Dec 24): a note only pops up on its own when it is
+     genuinely new on this device. Seen notes, canned ambience, and
+     reloads stay quiet — the envelope still opens the latest note
+     whenever a human asks. A new note that lands while notes are
+     hidden, a note is pinned, a reaction is showing, or the record
+     card is open waits as an orange paw dot instead of barging in. */
+  function canPopNote() {
+    return !notesHidden && !pinned && !note.classList.contains("reaction") &&
+      !(typeof recordCard !== "undefined" && recordCard && recordCard.classList.contains("show"));
+  }
+  function popNote(n) {
+    pendingNote = null;
+    document.getElementById("noteDot").classList.remove("show");
+    showNote(n, true);
+    if (n.id) markSeen(n.id);
+  }
+  function popPendingNote() {
+    if (pendingNote && canPopNote()) popNote(pendingNote);
+  }
+  function fetchNotes() {
     fetch("notes.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data || !data.notes || !data.notes.length) return;
         realNotes = data.notes;
         var n = latestRealNote();
-        if (!n) return;
+        if (!n) {
+          var due = dueNotes();
+          if (due.length && !currentNote) currentNote = due[due.length - 1];
+          return;
+        }
         var unseen = !!(n.id && n.id !== seenNoteId());
-        if ((unseen || firstLoad) && !pinned && !note.classList.contains("reaction")) {
-          showNote(n, unseen);
-          if (n.id) markSeen(n.id);
+        if (!unseen) {
+          if (pendingNote && pendingNote.id === n.id) {
+            pendingNote = null;
+            document.getElementById("noteDot").classList.remove("show");
+          }
+          if (!currentNote) currentNote = n;
+          return;
+        }
+        if (canPopNote()) popNote(n);
+        else {
+          pendingNote = n;
+          document.getElementById("noteDot").classList.add("show");
         }
       })
-      .catch(function () { /* offline fort: canned ambience carries on */ });
+      .catch(function () { /* offline fort stays quiet */ });
   }
   setInterval(function () { if (!document.hidden) fetchNotes(false); }, 5 * 60 * 1000);
 
@@ -1070,13 +1102,14 @@
     note.classList.remove("reaction");
     note.classList.toggle("fresh", !!fresh);
     note.classList.add("show");
-    if (notesHidden && fresh) document.getElementById("noteDot").classList.add("show");
+    if (fresh && !notesHidden) document.getElementById("noteDot").classList.remove("show");
   }
   function setPinned(v) {
     pinned = v;
     pinBtn.textContent = pinned ? "Pinned" : "Pin";
     pinBtn.setAttribute("aria-pressed", pinned ? "true" : "false");
     if (pinned) note.classList.remove("fresh");
+    else setTimeout(popPendingNote, 350);
   }
   pinBtn.addEventListener("click", function (e) { e.stopPropagation(); setPinned(!pinned); });
   heartBtn.addEventListener("click", function (e) {
@@ -1112,7 +1145,11 @@
     if (!notesHidden) document.getElementById("noteDot").classList.remove("show");
     try { localStorage.setItem("duncWindowNotesHidden", notesHidden ? "1" : "0"); } catch (e) {}
     if (announce && notesHidden) showToast("Notes tucked away, fren. An orange paw dot on the envelope means a new one landed.");
-    if (announce && !notesHidden && currentNote) { noteText.textContent = currentNote.text; note.classList.add("show"); }
+    if (announce && !notesHidden) {
+      var n = pendingNote || latestRealNote() || currentNote;
+      if (n && pendingNote) popNote(n);
+      else if (n) showNote(n, false);
+    }
   }
   noteToggleBtn.addEventListener("click", function () {
     notesHidden = !notesHidden;
@@ -1120,17 +1157,25 @@
   });
   applyNotesHidden(false);
 
-  /* reaction lines briefly borrow the note card, then give it back */
-  var noteTimer = null;
+  /* reaction lines briefly borrow the note card, then give it back —
+     including putting it away again if no note was showing, so an old
+     note never pops up just because Duncan squeaked */
+  var noteTimer = null, reactionWasShowing = null;
   function say(text, holdMs) {
     if (notesHidden) { showToast(text, holdMs); return; }
+    if (!note.classList.contains("reaction")) reactionWasShowing = note.classList.contains("show");
     noteText.textContent = text;
     note.classList.add("show", "reaction");
     note.classList.remove("fresh");
     if (noteTimer) clearTimeout(noteTimer);
     noteTimer = setTimeout(function () {
       note.classList.remove("reaction");
-      if (currentNote) noteText.textContent = currentNote.text;
+      if (pendingNote && canPopNote()) popNote(pendingNote);
+      else {
+        if (currentNote) noteText.textContent = currentNote.text;
+        note.classList.toggle("show", !!reactionWasShowing);
+      }
+      reactionWasShowing = null;
     }, holdMs || 5200);
   }
 
@@ -1144,9 +1189,8 @@
     presenceTimer = setTimeout(presenceTick, delay);
   }
   function presenceTick() {
-    if (!pinned && !document.hidden && !note.classList.contains("reaction") && !latestRealNote()) {
-      showNote(pickNote(), true);
-    }
+    /* quiet check only: canned notes never pop up on their own anymore */
+    if (!document.hidden) fetchNotes();
     schedulePresence();
   }
 
@@ -1663,6 +1707,7 @@
     recordCard.setAttribute("aria-hidden", open ? "false" : "true");
     recordPlayer.classList.toggle("open", open);
     recordPlayer.setAttribute("aria-expanded", open ? "true" : "false");
+    if (!open) setTimeout(popPendingNote, 350);
     if (open) {
       burst(["♪", "♫", "✦"], ["#ffe9a8", "#ffb03a", "#ffffff"], 9, 0.84, 0.66);
       if (!muted) SOUNDS.snack();
@@ -1962,10 +2007,7 @@
   setMode(startMode, false);
   setTimeout(function () {
     if (startMode === "moon") doWave();
-    fetchNotes(true);
-    setTimeout(function () {
-      if (!latestRealNote()) showNote(pickNote(), true);
-    }, 1400);
+    fetchNotes();
   }, 500);
   schedulePresence();
 
