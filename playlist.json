@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T16:02:59-05:00",
+  "updated": "2026-12-24T16:10:33-05:00",
   "records": {
     "steve": [
       {
@@ -76,6 +76,44 @@
         "url": "https://open.spotify.com/playlist/4a6QnOVdjSLK4ga4h0cpKF"
       }
     ],
-    "mommy": []
+    "mommy": [
+      {
+        "date": "2026-12-24",
+        "title": "Mommy's Morning Mix - Dec 24",
+        "url": "https://open.spotify.com/playlist/7ihuF8utMu5nXnD9xUnkwg",
+        "runtime": "20:09",
+        "note": "Christmas Eve beemz, coffee in the pot, CAKE for brass, Willie to close like a hug.",
+        "tracks": [
+          {
+            "artist": "The Black Keys",
+            "title": "Lonely Boy"
+          },
+          {
+            "artist": "Supergrass",
+            "title": "Coffee In The Pot"
+          },
+          {
+            "artist": "Eels",
+            "title": "Tiger In My Tank"
+          },
+          {
+            "artist": "Passion Pit",
+            "title": "Sleepyhead"
+          },
+          {
+            "artist": "Phoenix",
+            "title": "1901"
+          },
+          {
+            "artist": "CAKE",
+            "title": "Short Skirt / Long Jacket"
+          },
+          {
+            "artist": "Willie Nelson",
+            "title": "Pretty Paper"
+          }
+        ]
+      }
+    ]
   }
 }
