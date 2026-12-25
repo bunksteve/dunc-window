@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T06:42:10-05:00",
+  "updated": "2026-12-25T08:46:52-05:00",
   "records": {
     "steve": [
       {
@@ -168,6 +168,52 @@
             "artist": "Willie Nelson",
             "title": "Pretty Paper",
             "uri": "spotify:track:6vw0fFogTD5yIE5TWjZ0gM"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-25",
+        "title": "Mommy's Morning Mix - Dec 25",
+        "url": "https://open.spotify.com/playlist/28LVrTbf2EhDTsCGwDWnUw",
+        "runtime": "19:52",
+        "note": "Christmas morning beemz, Femmes and Ween for the always-approved shelf, Percy to close like a hug.",
+        "tracks": [
+          {
+            "artist": "Darlene Love",
+            "title": "Christmas (Baby Please Come Home)",
+            "uri": "spotify:track:47ohYW8e7dxCYn9qbUMBCI"
+          },
+          {
+            "artist": "Violent Femmes",
+            "title": "Blister In The Sun",
+            "uri": "spotify:track:7jIAttgQTpLDoNtykIQXjH"
+          },
+          {
+            "artist": "Vulfpeck",
+            "title": "Back Pocket",
+            "uri": "spotify:track:0tLwe28zupkUQMpoXIDgX2"
+          },
+          {
+            "artist": "Ween",
+            "title": "Push th' Little Daisies",
+            "uri": "spotify:track:5IOYJMFleVeJzBateO7XB8"
+          },
+          {
+            "artist": "Still Woozy",
+            "title": "Goodie Bag",
+            "uri": "spotify:track:4vHNeBWDQpVCmGbaccrRzi",
+            "explicit": true
+          },
+          {
+            "artist": "Lawrence",
+            "title": "Don't Lose Sight",
+            "uri": "spotify:track:4bdmBwi1UZ45ByiUrxQff0",
+            "explicit": true
+          },
+          {
+            "artist": "Percy Sledge",
+            "title": "When a Man Loves a Woman",
+            "uri": "spotify:track:51FpzuGkRYXFgsE2zXt9av"
           }
         ]
       }
