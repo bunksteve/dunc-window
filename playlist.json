@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T17:57:56-05:00",
+  "updated": "2026-12-25T06:42:10-05:00",
   "records": {
     "steve": [
       {
@@ -80,6 +80,50 @@
           }
         ],
         "url": "https://open.spotify.com/playlist/4a6QnOVdjSLK4ga4h0cpKF"
+      },
+      {
+        "date": "2026-12-25",
+        "title": "Dunc's Morning Shower Mix - Dec 25",
+        "url": "https://open.spotify.com/playlist/7FVs0qZQ7hbUnDkAdR5lFU",
+        "runtime": "19:58",
+        "note": "Christmas morning, soft open then boogie: Eels fresh feeling, Perfume chocolate disco, Louis Cole parking chaos, Diet Cig sugar-rush close.",
+        "tracks": [
+          {
+            "artist": "Eels",
+            "title": "Fresh Feeling",
+            "uri": "spotify:track:7iNjxpUUFTG3TvssgrgKwZ"
+          },
+          {
+            "artist": "Perfume",
+            "title": "チョコレイト・ディスコ (Chocolate Disco)",
+            "uri": "spotify:track:3kFEX1OTRaZ5WfX3X42BQP",
+            "discovery": true
+          },
+          {
+            "artist": "Louis Cole",
+            "title": "Park Your Car on My Face",
+            "uri": "spotify:track:2rAlaZWP0d14VyphXZEsZr",
+            "explicit": true
+          },
+          {
+            "artist": "The Raincoats",
+            "title": "Fairytale in the Supermarket",
+            "uri": "spotify:track:5oXm58OdnsRPy2wyz3ES5u",
+            "discovery": true
+          },
+          {
+            "artist": "Gorillaz",
+            "title": "19-2000",
+            "uri": "spotify:track:1kSWrMDt439cT64WpjJigW"
+          },
+          {
+            "artist": "Diet Cig",
+            "title": "Harvard",
+            "uri": "spotify:track:11yZhqxgNFNOe5TupfwSWw",
+            "discovery": true,
+            "explicit": true
+          }
+        ]
       }
     ],
     "mommy": [
