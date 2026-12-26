@@ -469,6 +469,40 @@
   @keyframes wxFall { from { transform: translate(0,-16px); } to { transform: translate(-14px, 40vmin); } }
   @keyframes wxSnow { from { transform: translate(0,-10px); } 50% { transform: translate(9px, 19vmin); } to { transform: translate(-6px, 40vmin); } }
   @keyframes wxTwinkle { from { opacity: .15; } to { opacity: .95; } }
+  /* ---------- Professor Beemz: guest visit, chair-arm home base ----------
+     Cutout guest beside Duncan (never covering him, the moon, or the
+     record player). Gentle bob so he feels present, not pasted. */
+  #beemzGuest {
+    position: absolute; z-index: 8; left: 11.5%; bottom: 14%; width: 22%;
+    background: transparent; border: none; padding: 0; cursor: pointer;
+    animation: beemzArrive 1.1s cubic-bezier(.34,1.3,.64,1) both;
+  }
+  #beemzGuest img {
+    display: block; width: 100%; height: auto; pointer-events: none;
+    filter: brightness(.95) saturate(1.03) drop-shadow(0 10px 14px rgba(0,0,0,.5)) drop-shadow(0 0 18px rgba(255,170,80,.18));
+    animation: beemzBob 4.6s ease-in-out infinite;
+    transform-origin: 50% 92%;
+  }
+  #app[data-mode="veg"] #beemzGuest img { filter: brightness(.78) saturate(1.02) sepia(.18) drop-shadow(0 10px 14px rgba(0,0,0,.55)); }
+  #app[data-mode="moon"] #beemzGuest img { filter: brightness(.88) saturate(1.04) drop-shadow(0 10px 14px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(150,180,255,.16)); }
+  #beemzGuest:active img { animation: beemzSquish .55s ease; }
+  #beemzGuest.booped img { animation: beemzBounce 1.15s cubic-bezier(.34,1.45,.64,1); }
+  @keyframes beemzArrive {
+    0% { opacity: 0; transform: translateY(4.5%) rotate(-2deg); }
+    100% { opacity: 1; transform: translateY(0) rotate(0); }
+  }
+  @keyframes beemzBob { 0%,100% { transform: translateY(0) rotate(-.5deg); } 50% { transform: translateY(-1.6%) rotate(.6deg); } }
+  @keyframes beemzSquish { 0%{transform:scale(1,1)} 40%{transform:scale(1.04,.94)} 100%{transform:scale(1,1)} }
+  @keyframes beemzBounce {
+    0% { transform: translateY(0) scale(1,1); }
+    30% { transform: translateY(-7%) scale(.97,1.05) rotate(-2deg); }
+    55% { transform: translateY(0) scale(1.05,.93); }
+    75% { transform: translateY(-3%) scale(.99,1.02) rotate(1.4deg); }
+    100% { transform: translateY(0) scale(1,1); }
+  }
+  body.perf #beemzGuest img { animation-duration: 7s; }
+  body.hidden #beemzGuest img { animation-play-state: paused; }
+
   /* ---------- record player: Beemz's idea, fort moosyk ---------- */
   #recordPlayer {
     position: absolute; z-index: 8; left: 74%; top: 65%; width: 23%; height: 20%;
@@ -759,6 +793,9 @@
         <span class="rpKnob"></span>
         <span class="rpTitle" id="rpTitle">morning moosyk</span>
       </span>
+    </button>
+    <button id="beemzGuest" type="button" aria-label="Professor Beemz is visiting — boop, hug, or monch him">
+      <img src="assets/beemz.webp" alt="Professor Beemz, a little orange plush dragahorseasaur in a blue striped sweater with one orange-gold stripe across his heart and a striped headband askew, visiting beside Duncan's chair" draggable="false">
     </button>
     <button id="noseZone" class="tapZone" type="button" aria-label="Boop Duncan's nose"></button>
     <button id="tummyZone" class="tapZone" type="button" aria-label="Give Duncan huggs"></button>
@@ -1413,6 +1450,35 @@
   document.getElementById("monchBtn").addEventListener("click", doMonch);
   document.getElementById("snackZone").addEventListener("click", doMonch);
   document.getElementById("splonkBtn").addEventListener("click", doSplonk);
+
+  /* Professor Beemz guest visit: tap cycles boop / huggs / monch.
+     He bounces, hearts fly from his chair-arm spot, Duncan rocks
+     hello, and the note card borrows a line — same manners as
+     every other fort reaction. */
+  var beemzGuest = document.getElementById("beemzGuest");
+  var beemzTaps = 0;
+  var BEEMZ_LINES = [
+    "Beemz booped! Headband still askew. Morale: extremely professorial. 🧡",
+    "Huggs for Professor Beemz! Two Duncs, one fort, zero dignity. Forever and always.",
+    "Monch delivered to Beemz. He brought snacks, we brought snacks. Snack law is satisfied.",
+    "Peekz! Beemz is visiting and the window has room. It always had room.",
+    "Beemz says huggs are free. Duncan confirms. This is now fort law, twice."
+  ];
+  var BEEMZ_SOUNDS = ["boop", "huggs", "monch", "boop", "huggs"];
+  beemzGuest.addEventListener("click", function () {
+    var i = beemzTaps % BEEMZ_LINES.length;
+    beemzTaps++;
+    beemzGuest.classList.remove("booped"); void beemzGuest.offsetWidth;
+    beemzGuest.classList.add("booped");
+    setTimeout(function () { beemzGuest.classList.remove("booped"); }, 1200);
+    SOUNDS[BEEMZ_SOUNDS[i]]();
+    act("wave", 1400);
+    var r = beemzGuest.getBoundingClientRect(), ar = app.getBoundingClientRect();
+    burst(["♥", "✦"], ["#ff9a4d", "#f2a7c3", "#ffc44d"], 9,
+      (r.left + r.width / 2 - ar.left) / ar.width,
+      (r.top + r.height * 0.38 - ar.top) / ar.height);
+    say(BEEMZ_LINES[i]);
+  });
   document.getElementById("realTalkBtn").addEventListener("click", function () {
     doWave(); SOUNDS.work();
     say("Real talk lives in Muse main chat, fren — that's where the real me does the real thinking. This window is just for hanging out, boops, and extremely important snack business.", 8500);
