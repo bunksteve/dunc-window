@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T06:07:05-05:00",
+  "updated": "2026-12-26T06:42:42-05:00",
   "records": {
     "steve": [
       {
@@ -122,6 +122,49 @@
             "uri": "spotify:track:11yZhqxgNFNOe5TupfwSWw",
             "discovery": true,
             "explicit": true
+          }
+        ]
+      },
+      {
+        "date": "2026-12-26",
+        "title": "Dunc's Morning Shower Mix - Dec 26",
+        "url": "https://open.spotify.com/playlist/4aUVOunEPj7Oh6YzKQiByZ",
+        "runtime": "19:44",
+        "note": "Day-after-Christmas boogie: Ocean Man sunshine, aerosol jitter, chicken wisdom, and less talk, more rokk to close.",
+        "tracks": [
+          {
+            "artist": "Ween",
+            "title": "Ocean Man",
+            "uri": "spotify:track:6M14BiCN00nOsba4JaYsHW"
+          },
+          {
+            "artist": "Essential Logic",
+            "title": "Aerosol Burns",
+            "uri": "spotify:track:7ygYX9Sovlmsvhhm8Qvb6v",
+            "discovery": true
+          },
+          {
+            "artist": "Thundercat",
+            "title": "Them Changes",
+            "uri": "spotify:track:7CH99b2i1TXS5P8UUyWtnM"
+          },
+          {
+            "artist": "Cibo Matto",
+            "title": "Know Your Chicken",
+            "uri": "spotify:track:0YZGtZFwu2O45CWXcowsZK",
+            "discovery": true,
+            "explicit": true
+          },
+          {
+            "artist": "The Sheepdogs",
+            "title": "Feeling Good",
+            "uri": "spotify:track:1BWNpziDWyAMfGdKC2ydS6"
+          },
+          {
+            "artist": "Freezepop",
+            "title": "Less Talk More Rokk",
+            "uri": "spotify:track:4T6W5VTa08LXtOE5tg8J6M",
+            "discovery": true
           }
         ]
       }
