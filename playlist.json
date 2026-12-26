@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T08:46:52-05:00",
+  "updated": "2026-12-26T06:07:05-05:00",
   "records": {
     "steve": [
       {
@@ -214,6 +214,46 @@
             "artist": "Percy Sledge",
             "title": "When a Man Loves a Woman",
             "uri": "spotify:track:51FpzuGkRYXFgsE2zXt9av"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-26",
+        "title": "Mommy's Morning Mix - Dec 26",
+        "url": "https://open.spotify.com/playlist/19wRgllHnnwxTOgwDdSpDA",
+        "runtime": "19:37",
+        "note": "Day-after-Christmas beemz, Kero Kero gold standard, Ween and Flaming Lips off the always-approved shelf to close.",
+        "tracks": [
+          {
+            "artist": "Remi Wolf",
+            "title": "Hello Hello Hello",
+            "uri": "spotify:track:1xNknVNOolLB4oQeEtNBX2",
+            "explicit": true
+          },
+          {
+            "artist": "Hey Steve",
+            "title": "Birthday Suit",
+            "uri": "spotify:track:5LutNGQhJ9wbkkXt6SFeli"
+          },
+          {
+            "artist": "Mitski",
+            "title": "Nobody",
+            "uri": "spotify:track:2P5yIMu2DNeMXTyOANKS6k"
+          },
+          {
+            "artist": "Kero Kero Bonito",
+            "title": "Only Acting",
+            "uri": "spotify:track:5Zk0IqQrbxjFQyxKHaAcqO"
+          },
+          {
+            "artist": "Ween",
+            "title": "Sweetheart In The Summer",
+            "uri": "spotify:track:01MaQbXzMgi9nOKjQTxYsN"
+          },
+          {
+            "artist": "The Flaming Lips",
+            "title": "Do You Realize??",
+            "uri": "spotify:track:2DFRFqWNahKtFD112H2iEZ"
           }
         ]
       }
