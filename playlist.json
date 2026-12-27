@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T06:42:42-05:00",
+  "updated": "2026-12-27T06:08:57-05:00",
   "records": {
     "steve": [
       {
@@ -297,6 +297,46 @@
             "artist": "The Flaming Lips",
             "title": "Do You Realize??",
             "uri": "spotify:track:2DFRFqWNahKtFD112H2iEZ"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-27",
+        "title": "Mommy's Morning Mix - Dec 27",
+        "url": "https://open.spotify.com/playlist/3l3WTf34usf9pxKrsZqtnR",
+        "runtime": "19:08",
+        "note": "Sunday beemz, Hey Steve to open, Louis Cole and Eels off the always-approved shelf, Jack Johnson to close like a hug.",
+        "tracks": [
+          {
+            "artist": "Hey Steve",
+            "title": "Whatever Blows Your Hair Back",
+            "uri": "spotify:track:1RLgJiTviV219SVvUsk6Lv"
+          },
+          {
+            "artist": "Chappell Roan",
+            "title": "Red Wine Supernova",
+            "uri": "spotify:track:7FOgcfdz9Nx5V9lCNXdBYv",
+            "explicit": true
+          },
+          {
+            "artist": "Louis Cole",
+            "title": "Freaky Times",
+            "uri": "spotify:track:36vKmkJMLUoivd7tk7k9KU"
+          },
+          {
+            "artist": "MARINA",
+            "title": "Oh No!",
+            "uri": "spotify:track:4umN41ggyywUcvMbZxhcHR"
+          },
+          {
+            "artist": "Eels",
+            "title": "Saturday Morning",
+            "uri": "spotify:track:5xgc9f81pwMCJ3YO19FZza"
+          },
+          {
+            "artist": "Jack Johnson",
+            "title": "Better Together",
+            "uri": "spotify:track:4VywXu6umkIQ2OS0m1I79y"
           }
         ]
       }
