@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T06:08:57-05:00",
+  "updated": "2026-12-27T06:43:01-05:00",
   "records": {
     "steve": [
       {
@@ -164,6 +164,48 @@
             "artist": "Freezepop",
             "title": "Less Talk More Rokk",
             "uri": "spotify:track:4T6W5VTa08LXtOE5tg8J6M",
+            "discovery": true
+          }
+        ]
+      },
+      {
+        "date": "2026-12-27",
+        "title": "Dunc's Morning Shower Mix - Dec 27",
+        "url": "https://open.spotify.com/playlist/7dp2s1NdWc9H3JiLdNqhA6",
+        "runtime": "20:09",
+        "note": "Sunday boogie: Private Idaho to open, soul revue sparkle, DEVO whip, jazz-funk smile, and Magdalena Bay to close.",
+        "tracks": [
+          {
+            "artist": "The B-52's",
+            "title": "Private Idaho",
+            "uri": "spotify:track:1y5V5qja332UyMeUurFhDS"
+          },
+          {
+            "artist": "Pizzicato Five",
+            "title": "スウィート・ソウル・レヴュー (Sweet Soul Revue)",
+            "uri": "spotify:track:4QOeo7TtiJntEz9oehagTV",
+            "discovery": true
+          },
+          {
+            "artist": "DEVO",
+            "title": "Whip It",
+            "uri": "spotify:track:4sscDOZCkbLSlDqcCgUJnX"
+          },
+          {
+            "artist": "DOMi & JD BECK",
+            "title": "SMiLE",
+            "uri": "spotify:track:1HJXdfuWc6IlKBMLtITaHD",
+            "discovery": true
+          },
+          {
+            "artist": "\"Weird Al\" Yankovic",
+            "title": "White & Nerdy",
+            "uri": "spotify:track:60R2v9lheAu3lwZwAFxMZK"
+          },
+          {
+            "artist": "Magdalena Bay",
+            "title": "Image",
+            "uri": "spotify:track:4O45RxFmWr88UfFlNtsXUy",
             "discovery": true
           }
         ]
