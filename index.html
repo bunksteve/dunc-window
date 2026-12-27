@@ -1855,8 +1855,8 @@
         { artist: "Atom And His Package", title: "Punk Rock Academy", uri: "spotify:track:7mtcpzUsyu5NPxfppLpfDX" },
         { artist: "Kyary Pamyu Pamyu", title: "PONPONPON", discovery: true, uri: "spotify:track:1c6C2wg7PRbPBRRUaEvheC" }
       ] }
-  ], mommy: [] } };
-  var steveRecord = null, mommyRecord = null, showingSide = "steve";
+  ], mommy: [], party: [] } };
+  var steveRecord = null, mommyRecord = null, partyRecord = null, showingSide = "steve";
   var spotifyController = null, spotifyLoading = false, spotifyLoadedUri = "";
   var currentTrackIndex = 0, advancingTrack = false;
   function localDateKey(d) {
@@ -1871,12 +1871,23 @@
   function chooseRecords() {
     var today = localDateKey(new Date());
     var records = recordData.records || {};
-    if (Array.isArray(records)) records = { steve: records, mommy: [] };
+    if (Array.isArray(records)) records = { steve: records, mommy: [], party: [] };
     steveRecord = latestDue(records.steve, today);
     mommyRecord = latestDue(records.mommy, today);
+    partyRecord = latestDue(records.party, today);
     if (showingSide === "mommy" && !mommyRecord) showingSide = "steve";
+    if (showingSide === "party" && !partyRecord) showingSide = "steve";
   }
-  function shownRecord() { return showingSide === "mommy" && mommyRecord ? mommyRecord : steveRecord; }
+  function shownRecord() {
+    if (showingSide === "party" && partyRecord) return partyRecord;
+    return showingSide === "mommy" && mommyRecord ? mommyRecord : steveRecord;
+  }
+  function nextRecordSide() {
+    /* Steve -> Mommy -> Party -> Steve, skipping any side not on the platter yet. */
+    if (showingSide === "steve") return mommyRecord ? "mommy" : (partyRecord ? "party" : null);
+    if (showingSide === "mommy") return partyRecord ? "party" : "steve";
+    return "steve";
+  }
   function fmtRecordDate(key) {
     var p = key.split("-");
     var d = new Date(+p[0], +p[1] - 1, +p[2]);
@@ -1908,11 +1919,13 @@
   function renderRecord() {
     var record = shownRecord();
     if (!record) return;
-    recordEyebrow.textContent = showingSide === "mommy" ? "♪ MOMMY’S RECORD" : "♪ STEVE’S RECORD";
+    recordEyebrow.textContent = showingSide === "party" ? "♪ DUNC + BEEMZ PARTY"
+      : showingSide === "mommy" ? "♪ MOMMY’S RECORD" : "♪ STEVE’S RECORD";
     recordTitle.textContent = record.title;
     recordMeta.textContent = fmtRecordDate(record.date) + " · " + (record.runtime || "") +
       " · " + (record.tracks ? record.tracks.length : 0) + " tracks" +
-      (showingSide === "mommy" ? " · picked by Professor Beemz" : " · picked by Duncan");
+      (showingSide === "party" ? " · picked by Duncan + Professor Beemz"
+        : showingSide === "mommy" ? " · picked by Professor Beemz" : " · picked by Duncan");
     recordNote.textContent = record.note || "";
     recordTracks.innerHTML = "";
     (record.tracks || []).forEach(function (t, i) {
@@ -1942,11 +1955,14 @@
       recordTracks.appendChild(li);
     });
     recordSpotifyLink.href = record.url;
-    rpTitle.textContent = (showingSide === "mommy" ? "Mommy" : "Steve") + " · " + fmtRecordDate(record.date);
+    rpTitle.textContent = (showingSide === "party" ? "Party"
+      : showingSide === "mommy" ? "Mommy" : "Steve") + " · " + fmtRecordDate(record.date);
     recordPlayer.setAttribute("aria-label", "Record player — " + record.title);
-    recordFlipBtn.disabled = !mommyRecord;
-    recordFlipBtn.textContent = !mommyRecord ? "Mommy’s mix — on its way"
-      : showingSide === "mommy" ? "Steve’s mix ♪" : "Mommy’s mix ♪";
+    var nextSide = nextRecordSide();
+    recordFlipBtn.disabled = !nextSide;
+    recordFlipBtn.textContent = !nextSide ? "Mommy’s mix — on its way"
+      : nextSide === "party" ? "Party mix ♪"
+      : nextSide === "mommy" ? "Mommy’s mix ♪" : "Steve’s mix ♪";
     recordNextBtn.disabled = !(record.tracks && currentTrackIndex < record.tracks.length - 1);
     if (spotifyLoadedUri && spotifyLoadedUri !== shownTrackUri(record)) {
       if (spotifyController) { try { spotifyController.pause(); } catch (e) {} }
@@ -1971,8 +1987,9 @@
   });
   document.getElementById("recordCloseBtn").addEventListener("click", function () { setRecordOpen(false); });
   recordFlipBtn.addEventListener("click", function () {
-    if (!mommyRecord) return;
-    showingSide = showingSide === "mommy" ? "steve" : "mommy";
+    var nextSide = nextRecordSide();
+    if (!nextSide) return;
+    showingSide = nextSide;
     currentTrackIndex = 0;
     renderRecord();
     burst(["♪", "♫", "✦"], ["#ffe9a8", "#ffb03a", "#ffffff"], 8, 0.84, 0.66);
@@ -2091,7 +2108,7 @@
       return r.json();
     }).then(function (data) {
       if (data && data.records && (Array.isArray(data.records) ? data.records.length
-          : (data.records.steve || []).length || (data.records.mommy || []).length)) {
+          : (data.records.steve || []).length || (data.records.mommy || []).length || (data.records.party || []).length)) {
         recordData = data;
         chooseRecords();
         renderRecord();

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T06:43:01-05:00",
+  "updated": "2026-12-27T11:41:24-05:00",
   "records": {
     "steve": [
       {
@@ -379,6 +379,77 @@
             "artist": "Jack Johnson",
             "title": "Better Together",
             "uri": "spotify:track:4VywXu6umkIQ2OS0m1I79y"
+          }
+        ]
+      }
+    ],
+    "party": [
+      {
+        "date": "2026-12-27",
+        "title": "Dunc and Beemz Party Playlist",
+        "url": "https://open.spotify.com/playlist/133dduBcuP3KjLYlCleoTa",
+        "runtime": "42:55",
+        "note": "Dunc + Beemz party mix — Motown, funk, blues and gold standards, Luckiest hug last.",
+        "tracks": [
+          {
+            "artist": "Love",
+            "title": "Beep Beep",
+            "uri": "spotify:track:1UQ6aCi9x3G8IVbIE7zsZv"
+          },
+          {
+            "artist": "The Temptations",
+            "title": "My Girl",
+            "uri": "spotify:track:745H5CctFr12Mo7cqa1BMH"
+          },
+          {
+            "artist": "Kero Kero Bonito",
+            "title": "Flamingo",
+            "uri": "spotify:track:34TufQ4EFzmDIFXJ3A8Yau"
+          },
+          {
+            "artist": "Stevie Wonder",
+            "title": "Superstition",
+            "uri": "spotify:track:4N0TP4Rmj6QQezWV88ARNJ"
+          },
+          {
+            "artist": "CAKE",
+            "title": "Short Skirt / Long Jacket",
+            "uri": "spotify:track:3OOFEF20WqtsUPcRbPY3L7"
+          },
+          {
+            "artist": "Aretha Franklin",
+            "title": "Respect",
+            "uri": "spotify:track:7s25THrKz86DM225dOYwnr"
+          },
+          {
+            "artist": "Dan Deacon",
+            "title": "Feel the Lightning",
+            "uri": "spotify:track:0mGuPObwvSVHYN4oKqlqz5"
+          },
+          {
+            "artist": "Percy Sledge",
+            "title": "When a Man Loves a Woman",
+            "uri": "spotify:track:51FpzuGkRYXFgsE2zXt9av"
+          },
+          {
+            "artist": "The Sheepdogs",
+            "title": "Feeling Good",
+            "uri": "spotify:track:1BWNpziDWyAMfGdKC2ydS6"
+          },
+          {
+            "artist": "B.B. King",
+            "title": "The Thrill Is Gone",
+            "uri": "spotify:track:4NQfrmGs9iQXVQI9IpRhjM"
+          },
+          {
+            "artist": "The Flaming Lips",
+            "title": "Do You Realize??",
+            "uri": "spotify:track:2DFRFqWNahKtFD112H2iEZ"
+          },
+          {
+            "artist": "Ben Folds",
+            "title": "The Luckiest",
+            "uri": "spotify:track:1fujSajijBpJlr5mRGKHJN"
           }
         ]
       }
