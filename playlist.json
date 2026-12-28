@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T11:41:24-05:00",
+  "updated": "2026-12-28T06:08:00-05:00",
   "records": {
     "steve": [
       {
@@ -379,6 +379,45 @@
             "artist": "Jack Johnson",
             "title": "Better Together",
             "uri": "spotify:track:4VywXu6umkIQ2OS0m1I79y"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-28",
+        "title": "Mommy's Morning Mix - Dec 28",
+        "url": "https://open.spotify.com/playlist/3XCgcOojaynmVCWfztZVJ4",
+        "runtime": "20:28",
+        "note": "Monday beemz with Motown horns up front, funk and soul in the middle, Sheepdogs and Femmes off the always-approved shelf, Nina to close like a hug.",
+        "tracks": [
+          {
+            "artist": "Stevie Wonder",
+            "title": "Sir Duke",
+            "uri": "spotify:track:5C4Rolkoq8kqcsUibowcOu"
+          },
+          {
+            "artist": "Sharon Jones & The Dap-Kings",
+            "title": "Stranger to My Happiness",
+            "uri": "spotify:track:1ajv5XuWMbe35X13ACtyv9"
+          },
+          {
+            "artist": "The Sheepdogs",
+            "title": "I Don't Know",
+            "uri": "spotify:track:1QPKRwDhXRzDWmDbujjawc"
+          },
+          {
+            "artist": "Kishi Bashi",
+            "title": "The Ballad of Mr. Steak",
+            "uri": "spotify:track:3ZQPNQI3qrGbLFOaTg9Wf7"
+          },
+          {
+            "artist": "Violent Femmes",
+            "title": "Kiss Off",
+            "uri": "spotify:track:5fj76kVAnqRKKhAw5d06jj"
+          },
+          {
+            "artist": "Nina Simone",
+            "title": "My Baby Just Cares For Me",
+            "uri": "spotify:track:3NJKI4cwlSBuTYNmDoRVb3"
           }
         ]
       }
