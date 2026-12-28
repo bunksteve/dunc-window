@@ -169,6 +169,7 @@
   .tapZone { position: absolute; z-index: 9; background: transparent; border: none; padding: 0; border-radius: 50%; }
   #noseZone   { left: 37%; top: 32%; width: 22%; height: 21%; }
   #tummyZone  { left: 37%; top: 53%; width: 22%; height: 17%; }
+  #splonkZone { left: 37%; top: 70%; width: 22%; height: 15%; }
   #snackZone  { left: 82%; top: 51%; width: 15%; height: 12.5%; }
   #windowZone { left: 81%; top: 1%;  width: 15%; height: 33%; border-radius: 12px; }
 
@@ -879,6 +880,7 @@
     </button>
     <button id="noseZone" class="tapZone" type="button" aria-label="Boop Duncan's nose"></button>
     <button id="tummyZone" class="tapZone" type="button" aria-label="Give Duncan huggs"></button>
+    <button id="splonkZone" class="tapZone" type="button" aria-label="Splonk Duncan into his chair"></button>
     <button id="snackZone" class="tapZone" type="button" aria-label="Snack plate — give Duncan a monch"></button>
     <button id="windowZone" class="tapZone" type="button" aria-label="Window — start Moon Patrol"></button>
   </div>
@@ -1530,6 +1532,7 @@
   document.getElementById("monchBtn").addEventListener("click", doMonch);
   document.getElementById("snackZone").addEventListener("click", doMonch);
   document.getElementById("splonkBtn").addEventListener("click", doSplonk);
+  document.getElementById("splonkZone").addEventListener("click", doSplonk);
 
   /* Professor Beemz guest visit: tap cycles boop / huggs / monch /
      peekz / splonk / huggs-law. Puppet animation of his one cutout —
