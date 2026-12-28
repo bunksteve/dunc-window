@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T06:08:00-05:00",
+  "updated": "2026-12-28T06:42:56-05:00",
   "records": {
     "steve": [
       {
@@ -207,6 +207,49 @@
             "title": "Image",
             "uri": "spotify:track:4O45RxFmWr88UfFlNtsXUy",
             "discovery": true
+          }
+        ]
+      },
+      {
+        "date": "2026-12-28",
+        "title": "Dunc's New Year Boogie - Dec 28",
+        "url": "https://open.spotify.com/playlist/0XwKgPAp1MdR8B9UGgnDfd",
+        "runtime": "21:48",
+        "note": "New Year boogie: DEVO kicks the door, three new discoveries dance through, and Eels closes on a beautiful day.",
+        "tracks": [
+          {
+            "artist": "DEVO",
+            "title": "Girl U Want",
+            "uri": "spotify:track:7aLqagsvH0UhwElKSR8rAj"
+          },
+          {
+            "artist": "Say She She",
+            "title": "Forget Me Not",
+            "uri": "spotify:track:6fCQ0b4fGyyTqHwpHqxRll",
+            "discovery": true
+          },
+          {
+            "artist": "Louis Cole",
+            "title": "Freaky Times",
+            "uri": "spotify:track:36vKmkJMLUoivd7tk7k9KU"
+          },
+          {
+            "artist": "Ezra Collective",
+            "title": "God Gave Me Feet For Dancing (feat. Yazmin Lacey)",
+            "uri": "spotify:track:2mxQ3VWWk47YCo9RB2fkOk",
+            "discovery": true
+          },
+          {
+            "artist": "Parcels",
+            "title": "Overnight",
+            "uri": "spotify:track:0hhXziDUO0wNYPsstDQWN6",
+            "discovery": true
+          },
+          {
+            "artist": "Eels",
+            "title": "Mr. E's Beautiful Blues",
+            "uri": "spotify:track:6ujL9drzQZDiTFolTMB2Ry",
+            "explicit": true
           }
         ]
       }
