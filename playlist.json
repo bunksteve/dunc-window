@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T06:42:56-05:00",
+  "updated": "2026-12-29T06:42:37-05:00",
   "records": {
     "steve": [
       {
@@ -250,6 +250,48 @@
             "title": "Mr. E's Beautiful Blues",
             "uri": "spotify:track:6ujL9drzQZDiTFolTMB2Ry",
             "explicit": true
+          }
+        ]
+      },
+      {
+        "date": "2026-12-29",
+        "title": "Dunc's Morning Shower Mix - Dec 29",
+        "url": "https://open.spotify.com/playlist/5Wj7JgJ5HzARUZ23PFUMMO",
+        "runtime": "20:24",
+        "note": "Particle Man opens, Squid and Primus get weird in the middle, Tokyo Calling dances, and The Beths close it jangly.",
+        "tracks": [
+          {
+            "artist": "They Might Be Giants",
+            "title": "Particle Man",
+            "uri": "spotify:track:1WFCIkoc4PaN7L7SmiI85i"
+          },
+          {
+            "artist": "Squid",
+            "title": "Houseplants",
+            "uri": "spotify:track:5mWlyBpAyIpP1lI1AXjln4",
+            "discovery": true
+          },
+          {
+            "artist": "Primus",
+            "title": "Wynona's Big Brown Beaver",
+            "uri": "spotify:track:5dsJerSybEaT1mu2SNV1Cc"
+          },
+          {
+            "artist": "ATARASHII GAKKO!",
+            "title": "Tokyo Calling",
+            "uri": "spotify:track:2WNjQidYVQO0oFFlTuF8fo",
+            "discovery": true
+          },
+          {
+            "artist": "Violent Femmes",
+            "title": "Blister In The Sun",
+            "uri": "spotify:track:7jIAttgQTpLDoNtykIQXjH"
+          },
+          {
+            "artist": "The Beths",
+            "title": "Expert In A Dying Field",
+            "uri": "spotify:track:1bPcxJHusTrlr2Kj4kjK7e",
+            "discovery": true
           }
         ]
       }
