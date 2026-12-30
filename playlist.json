@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T19:40:00-05:00",
+  "updated": "2026-12-30T06:05:57-05:00",
   "records": {
     "steve": [
       {
@@ -543,6 +543,51 @@
             "artist": "Sam Cooke",
             "title": "You Send Me",
             "uri": "spotify:track:6gbv4ESVucR3K9jSlRVNn3"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-30",
+        "title": "Mommy's Morning Mix - Dec 30",
+        "url": "https://open.spotify.com/playlist/3bdl607athkrrB7qO0WObP",
+        "runtime": "21:22",
+        "note": "Wednesday beemz, Jackson 5 bounce to open, A-Punk and Tongue Tied sugar-rush, Louis Cole always-approved, Otis to close like a hug.",
+        "tracks": [
+          {
+            "artist": "The Jackson 5",
+            "title": "I Want You Back",
+            "uri": "spotify:track:5LxvwujISqiB8vpRYv887S"
+          },
+          {
+            "artist": "Vampire Weekend",
+            "title": "A-Punk",
+            "uri": "spotify:track:3AydAydLzyyZutA0375XIz"
+          },
+          {
+            "artist": "GROUPLOVE",
+            "title": "Tongue Tied",
+            "uri": "spotify:track:0GO8y8jQk1PkHzS31d699N"
+          },
+          {
+            "artist": "Louis Cole",
+            "title": "When You're Ugly",
+            "uri": "spotify:track:1AING1BmOrEzqdnRuN8tnD",
+            "explicit": true
+          },
+          {
+            "artist": "They Might Be Giants",
+            "title": "Birdhouse in Your Soul",
+            "uri": "spotify:track:6pmuu4qSz2WrtGkBjUfyuz"
+          },
+          {
+            "artist": "Fitz and The Tantrums",
+            "title": "HandClap",
+            "uri": "spotify:track:4qRaZYiaOsSvWC7VgcxrI0"
+          },
+          {
+            "artist": "Otis Redding",
+            "title": "(Sittin' On) the Dock of the Bay",
+            "uri": "spotify:track:4Y4Gd3ty8uut6Qw43c7yJc"
           }
         ]
       }
