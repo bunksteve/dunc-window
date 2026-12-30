@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T06:42:37-05:00",
+  "updated": "2026-12-29T19:40:00-05:00",
   "records": {
     "steve": [
       {
@@ -503,6 +503,46 @@
             "artist": "Nina Simone",
             "title": "My Baby Just Cares For Me",
             "uri": "spotify:track:3NJKI4cwlSBuTYNmDoRVb3"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-29",
+        "title": "Mommy's Morning Mix - Dec 29",
+        "url": "https://open.spotify.com/playlist/3dajFTrNISVol5krqxlilO",
+        "runtime": "19:10",
+        "note": "Tuesday beemz, Martha Reeves dancing in the street, Kendrick top-shelf, CAKE brass, Sam Cooke to close like a hug.",
+        "tracks": [
+          {
+            "artist": "Martha Reeves & The Vandellas",
+            "title": "Dancing In The Street",
+            "uri": "spotify:track:6rLqjzGV5VMLDWEnuUqi8q"
+          },
+          {
+            "artist": "Kendrick Lamar",
+            "title": "i",
+            "uri": "spotify:track:7wdzLe2Gsx1RGqbvYZHASz",
+            "explicit": true
+          },
+          {
+            "artist": "Durand Jones & The Indications",
+            "title": "Witchoo",
+            "uri": "spotify:track:6W9rbkBueZQrwuzO24GHZ2"
+          },
+          {
+            "artist": "CAKE",
+            "title": "The Distance",
+            "uri": "spotify:track:0fsz7tJ7UKXT9hliLfO7aE"
+          },
+          {
+            "artist": "Jalen Ngonda",
+            "title": "Come Around and Love Me",
+            "uri": "spotify:track:5FFSlcb55C7pIFcOYapN1b"
+          },
+          {
+            "artist": "Sam Cooke",
+            "title": "You Send Me",
+            "uri": "spotify:track:6gbv4ESVucR3K9jSlRVNn3"
           }
         ]
       }
