@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T06:05:57-05:00",
+  "updated": "2026-12-30T11:42:31.286026Z",
   "records": {
     "steve": [
       {
@@ -291,6 +291,43 @@
             "artist": "The Beths",
             "title": "Expert In A Dying Field",
             "uri": "spotify:track:1bPcxJHusTrlr2Kj4kjK7e",
+            "discovery": true
+          }
+        ]
+      },
+      {
+        "date": "2026-12-30",
+        "title": "Dunc's Morning Shower Mix - Dec 30",
+        "url": "https://open.spotify.com/playlist/0FuaENuj5SmXnooSOIsyfU",
+        "runtime": "19:35",
+        "note": "Flamingo first, then the boogie gets electric — three brand-new discoveries hiding between the favorites!",
+        "tracks": [
+          {
+            "artist": "Kero Kero Bonito",
+            "title": "Flamingo",
+            "uri": "spotify:track:34TufQ4EFzmDIFXJ3A8Yau"
+          },
+          {
+            "artist": "Confidence Man",
+            "title": "Holiday",
+            "uri": "spotify:track:53wnscuzFnH8jaGymzqgfi",
+            "discovery": true
+          },
+          {
+            "artist": "Talking Heads",
+            "title": "Once in a Lifetime",
+            "uri": "spotify:track:1Tr4K5MU5XYE44umXGDndd"
+          },
+          {
+            "artist": "Ibibio Sound Machine",
+            "title": "Electricity",
+            "uri": "spotify:track:0BfdaA5pGGGmb59nokwnq5",
+            "discovery": true
+          },
+          {
+            "artist": "f5ve",
+            "title": "Underground",
+            "uri": "spotify:track:5Bg6IIII11tcQquEQ6coiB",
             "discovery": true
           }
         ]
