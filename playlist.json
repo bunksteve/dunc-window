@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T11:42:31.286026Z",
+  "updated": "2026-12-31T11:06:17.777364Z",
   "records": {
     "steve": [
       {
@@ -625,6 +625,46 @@
             "artist": "Otis Redding",
             "title": "(Sittin' On) the Dock of the Bay",
             "uri": "spotify:track:4Y4Gd3ty8uut6Qw43c7yJc"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-31",
+        "title": "Mommy's Morning Mix - Dec 31",
+        "url": "https://open.spotify.com/playlist/7a13YW3NDOi39ChUMxloso",
+        "runtime": "19:12",
+        "note": "New Year's Eve beemz, funk family dance up front, Sheepdogs off the shared shelf, Louis to close the year like a hug.",
+        "tracks": [
+          {
+            "artist": "Earth, Wind & Fire",
+            "title": "September",
+            "uri": "spotify:track:2grjqo0Frpf2okIBiifQKs"
+          },
+          {
+            "artist": "Sister Sledge",
+            "title": "We Are Family",
+            "uri": "spotify:track:5IKLwqBQG6KU6MP2zP80Nu"
+          },
+          {
+            "artist": "Janelle Monáe",
+            "title": "Make Me Feel",
+            "uri": "spotify:track:5gW5dSy3vXJxgzma4rQuzH",
+            "explicit": true
+          },
+          {
+            "artist": "Matt and Kim",
+            "title": "Daylight",
+            "uri": "spotify:track:1jKXDWXStKoArZvty3wEZp"
+          },
+          {
+            "artist": "The Sheepdogs",
+            "title": "Downtown",
+            "uri": "spotify:track:1z5pfAyLsdsjvG2dtmvPBT"
+          },
+          {
+            "artist": "Louis Armstrong",
+            "title": "What A Wonderful World",
+            "uri": "spotify:track:29U7stRjqHU6rMiS8BfaI9"
           }
         ]
       }
