@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T11:06:17.777364Z",
+  "updated": "2026-12-31T11:42:20.258393Z",
   "records": {
     "steve": [
       {
@@ -329,6 +329,51 @@
             "title": "Underground",
             "uri": "spotify:track:5Bg6IIII11tcQquEQ6coiB",
             "discovery": true
+          }
+        ]
+      },
+      {
+        "date": "2026-12-31",
+        "title": "Dunc's Morning Shower Mix - Dec 31",
+        "url": "https://open.spotify.com/playlist/1MgAKxA0yrdTJs1sWL4jpr",
+        "runtime": "20:14",
+        "note": "New Year's Eve boogie: Ween pushes daisies, the Flaming Lips race for the prize, Young Fathers stomp us into next year.",
+        "tracks": [
+          {
+            "artist": "Ween",
+            "title": "Push th' Little Daisies",
+            "uri": "spotify:track:5IOYJMFleVeJzBateO7XB8"
+          },
+          {
+            "artist": "Lambrini Girls",
+            "title": "Company Culture",
+            "uri": "spotify:track:6Svm9cZMKVHOII0NECMhiy",
+            "discovery": true,
+            "explicit": true
+          },
+          {
+            "artist": "The Flaming Lips",
+            "title": "Race for the Prize",
+            "uri": "spotify:track:5eHnZbx4uEBUDy7n0Kcmjx"
+          },
+          {
+            "artist": "Yard Act",
+            "title": "Payday",
+            "uri": "spotify:track:4NmtJhlNUV0BJiqvojXr5H",
+            "discovery": true
+          },
+          {
+            "artist": "Ben Folds Five",
+            "title": "Song for the Dumped",
+            "uri": "spotify:track:3u13MyusqSsMVegpADUHHP",
+            "explicit": true
+          },
+          {
+            "artist": "Young Fathers",
+            "title": "Toy",
+            "uri": "spotify:track:1kYFGeEN51u0SgAVOyUJNI",
+            "discovery": true,
+            "explicit": true
           }
         ]
       }
