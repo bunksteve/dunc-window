@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T11:42:20.258393Z",
+  "updated": "2027-01-01T11:42:20.821706Z",
   "records": {
     "steve": [
       {
@@ -376,6 +376,49 @@
             "explicit": true
           }
         ]
+      },
+      {
+        "date": "2027-01-01",
+        "note": "New Year's Day boogie: a birdhouse light on, a kick in the world, dare to be stupid — 2027, we come in silly.",
+        "runtime": "20:13",
+        "title": "Dunc's Morning Shower Mix - Jan 1",
+        "tracks": [
+          {
+            "artist": "They Might Be Giants",
+            "title": "Birdhouse in Your Soul",
+            "uri": "spotify:track:6pmuu4qSz2WrtGkBjUfyuz"
+          },
+          {
+            "artist": "HARU NEMURI",
+            "discovery": true,
+            "title": "kick in the world",
+            "uri": "spotify:track:5xjjVvJXRaJH0XdK7sDIWg"
+          },
+          {
+            "artist": "Gorillaz",
+            "title": "Feel Good Inc.",
+            "uri": "spotify:track:0d28khcov6AiegSCpG5TuT"
+          },
+          {
+            "artist": "Geese",
+            "discovery": true,
+            "title": "Cowboy Nudes",
+            "uri": "spotify:track:5vtJPJsiwW5BZAYo8Nla0n"
+          },
+          {
+            "artist": "\"Weird Al\" Yankovic",
+            "title": "Dare to Be Stupid",
+            "uri": "spotify:track:2QuYig9VyECgbJIHHxYirK"
+          },
+          {
+            "artist": "Frost Children",
+            "discovery": true,
+            "explicit": true,
+            "title": "FLATLINE",
+            "uri": "spotify:track:4FjpNddm5GtoIS81GxoQz1"
+          }
+        ],
+        "url": "https://open.spotify.com/playlist/3Vs09gMGL9h7dxRMZT7JU6"
       }
     ],
     "mommy": [
