@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T11:42:20.821706Z",
+  "updated": "2027-01-01T14:12:11.825989Z",
   "records": {
     "steve": [
       {
@@ -753,6 +753,45 @@
             "artist": "Louis Armstrong",
             "title": "What A Wonderful World",
             "uri": "spotify:track:29U7stRjqHU6rMiS8BfaI9"
+          }
+        ]
+      },
+      {
+        "date": "2027-01-01",
+        "title": "Mommy's Morning Mix - Jan 01",
+        "url": "https://open.spotify.com/playlist/4cSk6eEyOXKGXDLt3palpf",
+        "runtime": "19:28",
+        "note": "New Year's Day beemz, Ween off the always-approved shelf to open, Zombies to close like a hug — this will be our year.",
+        "tracks": [
+          {
+            "artist": "Ween",
+            "title": "Ocean Man",
+            "uri": "spotify:track:6M14BiCN00nOsba4JaYsHW"
+          },
+          {
+            "artist": "Deee-Lite",
+            "title": "Groove Is in the Heart",
+            "uri": "spotify:track:2He3NOyqtLNE3RQPpeDdSb"
+          },
+          {
+            "artist": "Talking Heads",
+            "title": "And She Was",
+            "uri": "spotify:track:5JwK7v6XhG0YgqDuCgzOy8"
+          },
+          {
+            "artist": "Black Kids",
+            "title": "I'm Not Gonna Teach Your Boyfriend How to Dance with You",
+            "uri": "spotify:track:4Be8aq6mX3ZmBQFmZJfD4O"
+          },
+          {
+            "artist": "Corinne Bailey Rae",
+            "title": "Put Your Records On",
+            "uri": "spotify:track:2nGFzvICaeEWjIrBrL2RAx"
+          },
+          {
+            "artist": "The Zombies",
+            "title": "This Will Be Our Year",
+            "uri": "spotify:track:1pFW15iEBxmnyKHtATJg5r"
           }
         ]
       }
