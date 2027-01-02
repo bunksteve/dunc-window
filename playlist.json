@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T14:12:11.825989Z",
+  "updated": "2027-01-02T11:42:34.681729Z",
   "records": {
     "steve": [
       {
@@ -419,6 +419,50 @@
           }
         ],
         "url": "https://open.spotify.com/playlist/3Vs09gMGL9h7dxRMZT7JU6"
+      },
+      {
+        "date": "2027-01-02",
+        "title": "Dunc's Morning Shower Mix - Jan 2",
+        "url": "https://open.spotify.com/playlist/52gyqGy96gLq22kAnhsrYu",
+        "runtime": "20:31",
+        "note": "Saturday boogie: B-52's open the dance floor, Dry Cleaning deadpans through the middle, Dan Deacon brings the lightning to close.",
+        "tracks": [
+          {
+            "artist": "The B-52's",
+            "title": "52 Girls",
+            "uri": "spotify:track:0hV8cbzJubHKLSFIsBnYUo"
+          },
+          {
+            "artist": "Dry Cleaning",
+            "title": "Scratchcard Lanyard",
+            "uri": "spotify:track:5NtATk9xTMCKBlL46IJoXC",
+            "discovery": true
+          },
+          {
+            "artist": "Eels",
+            "title": "Novocaine For The Soul",
+            "uri": "spotify:track:2fKdsBazcOLLIzDiZUQCih",
+            "explicit": true
+          },
+          {
+            "artist": "Mannequin Pussy",
+            "title": "I Got Heaven",
+            "uri": "spotify:track:4C6EPbxGiGSX95nJY3z9ZG",
+            "discovery": true,
+            "explicit": true
+          },
+          {
+            "artist": "Militarie Gun",
+            "title": "Do It Faster",
+            "uri": "spotify:track:51SDO6rVAyqVouNO5AadIy",
+            "discovery": true
+          },
+          {
+            "artist": "Dan Deacon",
+            "title": "Feel the Lightning",
+            "uri": "spotify:track:0mGuPObwvSVHYN4oKqlqz5"
+          }
+        ]
       }
     ],
     "mommy": [
