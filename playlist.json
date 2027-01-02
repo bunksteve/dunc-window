@@ -794,6 +794,48 @@
             "uri": "spotify:track:1pFW15iEBxmnyKHtATJg5r"
           }
         ]
+      },
+      {
+        "date": "2027-01-02",
+        "title": "Mommy's Morning Mix - Jan 02",
+        "url": "https://open.spotify.com/playlist/46N86gKMhH8dElnebUQtpI",
+        "runtime": "19:24",
+        "note": "Saturday beemz, Femmes/Eels always-approved, Meters funk middle, Percy close hug.",
+        "tracks": [
+          {
+            "artist": "Violent Femmes",
+            "title": "American Music",
+            "uri": "spotify:track:21F39lpBdWHu5aRy68V8xj"
+          },
+          {
+            "artist": "Eels",
+            "title": "Novocaine For The Soul",
+            "uri": "spotify:track:2fKdsBazcOLLIzDiZUQCih",
+            "explicit": true
+          },
+          {
+            "artist": "The Meters",
+            "title": "Cissy Strut",
+            "uri": "spotify:track:0WSlOSMLJWoWUpWci9nnRb"
+          },
+          {
+            "artist": "Flight of the Conchords",
+            "title": "Foux du Fafa",
+            "uri": "spotify:track:4Z6UnEVU0AtyrTCqijPlXj",
+            "discovery": true
+          },
+          {
+            "artist": "The Cardigans",
+            "title": "Lovefool",
+            "uri": "spotify:track:7aQjPecQdIuNd1sz3KCDhD",
+            "discovery": true
+          },
+          {
+            "artist": "Percy Sledge",
+            "title": "Warm and Tender Love",
+            "uri": "spotify:track:2d2tbxgn5hNkgfjTZA5xDo"
+          }
+        ]
       }
     ],
     "party": [
